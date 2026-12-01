@@ -1,0 +1,87 @@
+[
+ {
+  "type": "file",
+  "name": "ImageCompositeMasked",
+  "label": "合成图像（遮罩）"
+ },
+ {
+  "type": "file",
+  "name": "JoinImageWithAlpha",
+  "label": "合并图像Alpha"
+ },
+ {
+  "type": "file",
+  "name": "PorterDuffImageComposite",
+  "label": "Porter-Duff图像合成"
+ },
+ {
+  "type": "file",
+  "name": "SplitImageWithAlpha",
+  "label": "分离图像Alpha"
+ },
+ {
+  "type": "file",
+  "name": "BatchMasksNode",
+  "label": "批量mask"
+ },
+ {
+  "type": "file",
+  "name": "CropMask",
+  "label": "裁剪遮罩"
+ },
+ {
+  "type": "file",
+  "name": "FeatherMask",
+  "label": "羽化遮罩"
+ },
+ {
+  "type": "file",
+  "name": "GrowMask",
+  "label": "扩展遮罩"
+ },
+ {
+  "type": "file",
+  "name": "ImageColorToMask",
+  "label": "图像颜色到遮罩"
+ },
+ {
+  "type": "file",
+  "name": "ImageToMask",
+  "label": "图像转换为遮罩"
+ },
+ {
+  "type": "file",
+  "name": "InvertMask",
+  "label": "反转遮罩"
+ },
+ {
+  "type": "file",
+  "name": "MaskComposite",
+  "label": "合成遮罩"
+ },
+ {
+  "type": "file",
+  "name": "MaskPreview",
+  "label": "预览遮罩"
+ },
+ {
+  "type": "file",
+  "name": "MaskToImage",
+  "label": "遮罩转换为图像"
+ },
+ {
+  "type": "file",
+  "name": "SolidMask",
+  "label": "纯块遮罩"
+ },
+ {
+  "type": "file",
+  "name": "ThresholdMask",
+  "label": "遮罩阈值"
+ },
+ {
+  "type": "file",
+  "name": "VOIDQuadmaskPreprocess",
+  "label": "VOIDQuadmaskPreprocess"
+ }
+]

@@ -1,0 +1,21 @@
+{
+  "name": "comfyui-node-manual",
+  "version": "1.0.0",
+  "private": true,
+  "description": "ComfyUI 内置节点完全手册（Rspress 站点）",
+  "scripts": {
+    "dev": "rspress dev",
+    "build": "rspress build",
+    "preview": "rspress preview"
+  },
+  "dependencies": {
+    "@rspress/core": "2.1.5",
+    "react": "19.2.0",
+    "react-dom": "19.2.0"
+  },
+  "devDependencies": {
+    "@rspress/plugin-algolia": "2.1.5",
+    "puppeteer-core": "^25.19.0",
+    "typescript": "5.9.3"
+  }
+}

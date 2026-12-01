@@ -1,0 +1,40 @@
+---
+title: "Flux KV 缓存（FluxKVCache）"
+description: "串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。"
+sidebar: false
+---
+
+<div class="node-meta"><code>FluxKVCache</code><span>experimental</span><span>角色：模型补丁</span></div>
+
+Flux KV Cache节点为Flux系列模型启用了键值（KV）缓存优化。该优化通过缓存部分计算结果来提升使用参考图像时的性能，从而加速生成过程。
+
+## 参数
+
+| 参数 | 类型 | 默认 / 范围 | 说明 |
+| --- | --- | --- | --- |
+| `model` | MODEL · 扩散模型 | —（连线输入） | 扩散模型（UNet/DiT）。通常来自 CheckpointLoaderSimple 或 UNETLoader。 |
+
+## 输出
+
+| 输出 | 类型 | 说明 |
+| --- | --- | --- |
+| MODEL | MODEL | 扩散模型 |
+
+## 怎么接
+
+- **上游**：CheckpointLoaderSimple / UNETLoader
+- **下游**：KSampler / 下一个补丁节点
+- **接线**：串在模型链中间：上游接 CheckpointLoaderSimple / UNETLoader 的 MODEL，输出接 KSampler 的 `model` 或下一个补丁；多个补丁叠加时顺序会改变结果。
+
+## 使用案例
+
+属于「模型补丁」类节点，向下游提供可采样的模型对象。从 `model` 开始填就能跑起来。典型接法：`CheckpointLoaderSimple` → 本节点 → `KSampler`。输出类型是 MODEL，只能接同类型的输入端口，颜色对不上就是接错了。
+
+## 端口与连线示意
+
+![FluxKVCache 端口与连线示意](/svg/FluxKVCache.svg)
+
+## 同类节点
+
+[差异扩散DifferentialDiffusion](/nodes/12/DifferentialDiffusion) · [保存LoRA](/nodes/12/LoraSave) · [SAG自注意力引导](/nodes/12/SelfAttentionGuidance) · [Torch编译模型](/nodes/12/TorchCompileModel) · [FreSca](/nodes/12/FreSca) · [混合Latent](/nodes/12/LatentBlend) · [真寻太可爱了，她应该有个更好的引导功能！！(。・ω・。)](/nodes/12/Mahiro) · [Perp-Neg（已弃用，使用PerpNegGuider）](/nodes/12/PerpNeg) · [PerpNeg引导器](/nodes/12/PerpNegGuider) · [EuleCFG++采样器](/nodes/12/SamplerEulerCFGpp)
+

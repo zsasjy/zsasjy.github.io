@@ -1,0 +1,54 @@
+---
+title: "StableZero123条件（StableZero123_Conditioning）"
+description: "把像素图像压进潜空间，图生图、局部重绘的入口。"
+sidebar: false
+---
+
+<div class="node-meta"><code>StableZero123_Conditioning</code><span>model/conditioning/stable zero123</span><span>角色：图像编码</span></div>
+
+StableZero123_Conditioning 节点处理输入图像和相机角度，为 3D 模型生成任务生成条件数据和潜空间表示。它使用 CLIP 视觉模型对图像特征进行编码，将图像特征与基于俯仰角和方位角的相机嵌入信息相结合，并输出正向条件、负向条件以及潜空间表示，供下游 3D 生成任务使用。
+
+## 参数
+
+| 参数 | 类型 | 默认 / 范围 | 说明 |
+| --- | --- | --- | --- |
+| `clip_vision` | CLIP_VISION · 视觉编码器 | —（连线输入） | 把参考图编码成视觉嵌入。 |
+| `init_image` | IMAGE · 图像 | —（连线输入） | — |
+| `vae` | VAE · 自编码器 | —（连线输入） | 用于将像素编码到潜空间的 VAE 模型 |
+| `width` | INT | 16 ~ 16384，步长 8 | 像素。必须为 8 的倍数（SD1.5 512、SDXL 1024、Flux 1024）。 |
+| `height` | INT | 16 ~ 16384，步长 8 | 像素。必须为 8 的倍数，非正方形建议保持总像素与原模型训练分辨率一致。 |
+| `batch_size` | INT | 1 ~ 4096 | 一次生成的图片数量，显存占用线性增长。 |
+| `elevation` | FLOAT | -180.0 ~ 180.0，步长 0.1 | 相机上下俯仰角度。 |
+| `azimuth` | FLOAT | -180.0 ~ 180.0，步长 0.1 | 相机水平环绕角度。 |
+
+## 输出
+
+| 输出 | 类型 | 说明 |
+| --- | --- | --- |
+| positive | CONDITIONING | 条件 |
+| negative | CONDITIONING | 条件 |
+| latent | LATENT | 潜空间 |
+
+## 怎么接
+
+- **上游**：CLIPVisionLoader
+- **下游**：KSampler.positive / negative
+- **接线**：把 LoadImage / VAEDecode 出来的 IMAGE 接到 `image`，同家族 VAE 接到 `vae`；输出 LATENT 送进 KSampler 的 `latent_image`——配合 0.4-0.7 的降噪强度就是图生图，先接 SetLatentNoiseMask 则变成局部重绘。
+
+## 使用案例
+
+属于「图像编码」类节点，向下游提供条件，最终进采样器的 positive 或 negative。从 `clip_vision`、`init_image`、`vae` 开始填就能跑起来。典型接法：`CLIPVisionLoader` → 本节点 → `KSampler.positive`。注意：宽高必须是 8 的倍数；SDXL 建议总像素约 1024²，Flux 建议 1MP 左右。
+
+## 端口与连线示意
+
+![StableZero123_Conditioning 端口与连线示意](/svg/StableZero123_Conditioning.svg)
+
+## 实战提示
+
+- 宽高必须是 8 的倍数；SDXL 建议总像素约 1024²，Flux 建议 1MP 左右。
+- 批量出图显存占用线性增长，爆显存时优先降 batch 而不是降分辨率。
+
+## 同类节点
+
+[StableZero123条件_批处理](/nodes/03/StableZero123_Conditioning_Batched)
+

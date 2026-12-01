@@ -1,0 +1,407 @@
+[
+ {
+  "type": "file",
+  "name": "GetLatentSize",
+  "label": "获取潜空间尺寸"
+ },
+ {
+  "type": "file",
+  "name": "EmptyLatentAudio",
+  "label": "空Latent音频"
+ },
+ {
+  "type": "file",
+  "name": "EmptyLatentImage",
+  "label": "空Latent图像"
+ },
+ {
+  "type": "file",
+  "name": "GetAudioLatentSize",
+  "label": "获取音频潜空间尺寸"
+ },
+ {
+  "type": "file",
+  "name": "LatentComposite",
+  "label": "合成Latent"
+ },
+ {
+  "type": "file",
+  "name": "LatentCompositeMasked",
+  "label": "合成Latent遮罩"
+ },
+ {
+  "type": "file",
+  "name": "LatentUpscale",
+  "label": "缩放Latent"
+ },
+ {
+  "type": "file",
+  "name": "LatentUpscaleBy",
+  "label": "缩放Latent（比例）"
+ },
+ {
+  "type": "file",
+  "name": "LoadLatent",
+  "label": "加载Latent"
+ },
+ {
+  "type": "file",
+  "name": "SaveLatent",
+  "label": "保存Latent"
+ },
+ {
+  "type": "file",
+  "name": "SetLatentNoiseMask",
+  "label": "设置Latent噪波遮罩"
+ },
+ {
+  "type": "file",
+  "name": "TrimVideoLatent",
+  "label": "修剪视频Latent"
+ },
+ {
+  "type": "file",
+  "name": "VAEDecode",
+  "label": "VAE解码"
+ },
+ {
+  "type": "file",
+  "name": "VAEDecodeAudio",
+  "label": "VAE解码（音频）"
+ },
+ {
+  "type": "file",
+  "name": "VAEDecodeAudioTiled",
+  "label": "VAE解码音频（分块）"
+ },
+ {
+  "type": "file",
+  "name": "VAEDecodeTiled",
+  "label": "VAE解码（分块）"
+ },
+ {
+  "type": "file",
+  "name": "VAEEncode",
+  "label": "VAE编码"
+ },
+ {
+  "type": "file",
+  "name": "VAEEncodeAudio",
+  "label": "VAE编码（音频）"
+ },
+ {
+  "type": "file",
+  "name": "VAEEncodeForInpaint",
+  "label": "VAE编码（局部重绘）"
+ },
+ {
+  "type": "file",
+  "name": "VAEEncodeTiled",
+  "label": "VAE编码（分块）"
+ },
+ {
+  "type": "file",
+  "name": "EmptyAceStep1.5LatentAudio",
+  "label": "EmptyAceStep1.5LatentAudio"
+ },
+ {
+  "type": "file",
+  "name": "EmptyAceStepLatentAudio",
+  "label": "空Latent音频（AceStep）"
+ },
+ {
+  "type": "file",
+  "name": "LatentAdd",
+  "label": "Latent相加"
+ },
+ {
+  "type": "file",
+  "name": "LatentBatchSeedBehavior",
+  "label": "Latent批处理随机种行为"
+ },
+ {
+  "type": "file",
+  "name": "LatentConcat",
+  "label": "潜在空间拼接"
+ },
+ {
+  "type": "file",
+  "name": "LatentCut",
+  "label": "潜在空间切割"
+ },
+ {
+  "type": "file",
+  "name": "LatentCutToBatch",
+  "label": "Latent切割"
+ },
+ {
+  "type": "file",
+  "name": "LatentInterpolate",
+  "label": "Latent插值"
+ },
+ {
+  "type": "file",
+  "name": "LatentMultiply",
+  "label": "Latent相乘"
+ },
+ {
+  "type": "file",
+  "name": "LatentSubtract",
+  "label": "Latent相减"
+ },
+ {
+  "type": "file",
+  "name": "LatentApplyOperation",
+  "label": "Latent应用操作"
+ },
+ {
+  "type": "file",
+  "name": "LatentApplyOperationCFG",
+  "label": "Latent应用操作CFG"
+ },
+ {
+  "type": "file",
+  "name": "LatentOperationBlend",
+  "label": "Latent Operation Blend"
+ },
+ {
+  "type": "file",
+  "name": "LatentOperationSharpen",
+  "label": "Latent操作锐化"
+ },
+ {
+  "type": "file",
+  "name": "LatentOperationTonemapReinhard",
+  "label": "Latent操作色调映射Reinhard"
+ },
+ {
+  "type": "file",
+  "name": "EmptyARVideoLatent",
+  "label": "EmptyARVideoLatent"
+ },
+ {
+  "type": "file",
+  "name": "BatchLatentsNode",
+  "label": "批量latent"
+ },
+ {
+  "type": "file",
+  "name": "LatentBatch",
+  "label": "组合Latent批次"
+ },
+ {
+  "type": "file",
+  "name": "LatentFromBatch",
+  "label": "从批次获取Latent"
+ },
+ {
+  "type": "file",
+  "name": "RebatchLatents",
+  "label": "重设Latent批次"
+ },
+ {
+  "type": "file",
+  "name": "RepeatLatentBatch",
+  "label": "复制Latent批次"
+ },
+ {
+  "type": "file",
+  "name": "ReplaceVideoLatentFrames",
+  "label": "替换视频Latent"
+ },
+ {
+  "type": "file",
+  "name": "EmptyChromaRadianceLatentImage",
+  "label": "空Latent图像（ChromaRadiance）"
+ },
+ {
+  "type": "file",
+  "name": "EmptyCosmosLatentVideo",
+  "label": "空Latent视频（Cosmos）"
+ },
+ {
+  "type": "file",
+  "name": "EmptyFlux2LatentImage",
+  "label": "空Latent图像（Flux2）"
+ },
+ {
+  "type": "file",
+  "name": "EmptyHiDreamO1LatentImage",
+  "label": "空 HiDream-O1 潜空间图像"
+ },
+ {
+  "type": "file",
+  "name": "EmptyLatentHunyuan3Dv2",
+  "label": "空Latent图像（Hunyuan3Dv2）"
+ },
+ {
+  "type": "file",
+  "name": "VAEDecodeHunyuan3D",
+  "label": "VAE解码（Hunyuan3D）"
+ },
+ {
+  "type": "file",
+  "name": "EmptyHunyuanImageLatent",
+  "label": "空Latent图像（Hunyuan）"
+ },
+ {
+  "type": "file",
+  "name": "EmptyHunyuanLatentVideo",
+  "label": "空Latent视频（Hunyuan）"
+ },
+ {
+  "type": "file",
+  "name": "EmptyHunyuanVideo15Latent",
+  "label": "空Latent视频（Hunyuan1.5）"
+ },
+ {
+  "type": "file",
+  "name": "HunyuanVideo15LatentUpscaleWithModel",
+  "label": "Hunyuan Video 15 Latent 使用模型放大"
+ },
+ {
+  "type": "file",
+  "name": "EmptyLTXVLatentVideo",
+  "label": "空Latent视频（LTXV）"
+ },
+ {
+  "type": "file",
+  "name": "LTXVAudioVAEDecode",
+  "label": "LTXV音频VAE解码"
+ },
+ {
+  "type": "file",
+  "name": "LTXVAudioVAEEncode",
+  "label": "LTXV音频VAE编码"
+ },
+ {
+  "type": "file",
+  "name": "LTXVConcatAVLatent",
+  "label": "拼接 AV 潜空间"
+ },
+ {
+  "type": "file",
+  "name": "LTXVEmptyLatentAudio",
+  "label": "LTXV 空音频潜空间"
+ },
+ {
+  "type": "file",
+  "name": "LTXVFreezeLatent",
+  "label": "LTXV 冻结潜空间"
+ },
+ {
+  "type": "file",
+  "name": "LTXVLatentUpsampler",
+  "label": "LTXV潜空间上采样器"
+ },
+ {
+  "type": "file",
+  "name": "LTXVSeparateAVLatent",
+  "label": "分离 AV 潜空间"
+ },
+ {
+  "type": "file",
+  "name": "EmptyMiniMaxH3LatentAV",
+  "label": "空 MiniMax H3 AV 潜空间"
+ },
+ {
+  "type": "file",
+  "name": "EmptyMiniMaxMusic3LatentAudio",
+  "label": "空 MiniMax Music3 潜空间音频"
+ },
+ {
+  "type": "file",
+  "name": "EmptyMochiLatentVideo",
+  "label": "空Latent视频（Mochi）"
+ },
+ {
+  "type": "file",
+  "name": "EmptyQwenImageLayeredLatentImage",
+  "label": "空Latent图像（QwenImageLayerd）"
+ },
+ {
+  "type": "file",
+  "name": "SeedVR2TemporalChunk",
+  "label": "分割 SeedVR2 latent"
+ },
+ {
+  "type": "file",
+  "name": "SeedVR2TemporalMerge",
+  "label": "合并 SeedVR2 latent"
+ },
+ {
+  "type": "file",
+  "name": "StableCascade_EmptyLatentImage",
+  "label": "空Latent图像（Stable Cascade）"
+ },
+ {
+  "type": "file",
+  "name": "StableCascade_StageC_VAEEncode",
+  "label": "Stable Cascade_C阶段_VAE编码"
+ },
+ {
+  "type": "file",
+  "name": "EmptySD3LatentImage",
+  "label": "空Latent图像（SD3）"
+ },
+ {
+  "type": "file",
+  "name": "LatentCrop",
+  "label": "裁剪Latent"
+ },
+ {
+  "type": "file",
+  "name": "LatentFlip",
+  "label": "翻转Latent"
+ },
+ {
+  "type": "file",
+  "name": "LatentRotate",
+  "label": "旋转Latent"
+ },
+ {
+  "type": "file",
+  "name": "EmptyTrellis2LatentStructure",
+  "label": "EmptyTrellis2LatentStructure"
+ },
+ {
+  "type": "file",
+  "name": "VaeDecodeShapeTrellis",
+  "label": "VaeDecodeShapeTrellis"
+ },
+ {
+  "type": "file",
+  "name": "VaeDecodeStructureTrellis2",
+  "label": "VaeDecodeStructureTrellis2"
+ },
+ {
+  "type": "file",
+  "name": "VaeDecodeTextureTrellis",
+  "label": "VaeDecodeTextureTrellis"
+ },
+ {
+  "type": "file",
+  "name": "TripoSplatSamplingPreview",
+  "label": "TripoSplat 采样预览"
+ },
+ {
+  "type": "file",
+  "name": "VAEDecodeTripoSplat",
+  "label": "TripoSplat 解码"
+ },
+ {
+  "type": "file",
+  "name": "VOIDWarpedNoise",
+  "label": "VOIDWarpedNoise"
+ },
+ {
+  "type": "file",
+  "name": "VOIDWarpedNoiseSource",
+  "label": "VOIDWarpedNoiseSource"
+ },
+ {
+  "type": "file",
+  "name": "EmptyYuE2LatentAudio",
+  "label": "空 YuE2 潜空间音频"
+ }
+]

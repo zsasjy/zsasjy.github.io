@@ -1,0 +1,547 @@
+[
+ {
+  "type": "file",
+  "name": "AudioEncoderLoader",
+  "label": "加载音频编码器"
+ },
+ {
+  "type": "file",
+  "name": "CheckpointLoader",
+  "label": "Ckeckpoint加载器（已弃用）"
+ },
+ {
+  "type": "file",
+  "name": "CheckpointLoaderSimple",
+  "label": "Checkpoint加载器（简易）"
+ },
+ {
+  "type": "file",
+  "name": "CLIPLoader",
+  "label": "ClipLoader"
+ },
+ {
+  "type": "file",
+  "name": "CLIPVisionLoader",
+  "label": "加载CLIP视觉"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningLoader",
+  "label": "加载条件"
+ },
+ {
+  "type": "file",
+  "name": "ControlNetLoader",
+  "label": "加载ControlNet模型"
+ },
+ {
+  "type": "file",
+  "name": "DiffControlNetLoader",
+  "label": "加载ControlNet模型（diff）"
+ },
+ {
+  "type": "file",
+  "name": "DiffusersLoader",
+  "label": "Diffusers加载器"
+ },
+ {
+  "type": "file",
+  "name": "DualCLIPLoader",
+  "label": "双CLIP加载器"
+ },
+ {
+  "type": "file",
+  "name": "FrameInterpolationModelLoader",
+  "label": "加载帧插值模型"
+ },
+ {
+  "type": "file",
+  "name": "GLIGENLoader",
+  "label": "GLIGEN加载器"
+ },
+ {
+  "type": "file",
+  "name": "HypernetworkLoader",
+  "label": "超网络加载器"
+ },
+ {
+  "type": "file",
+  "name": "ImageOnlyCheckpointLoader",
+  "label": "Checkpoint加载器（仅图像）"
+ },
+ {
+  "type": "file",
+  "name": "LatentUpscaleModelLoader",
+  "label": "加载Latent放大模型"
+ },
+ {
+  "type": "file",
+  "name": "LoadBackgroundRemovalModel",
+  "label": "加载背景移除模型"
+ },
+ {
+  "type": "file",
+  "name": "LoadDA3Model",
+  "label": "Load Depth Anything 3"
+ },
+ {
+  "type": "file",
+  "name": "LoadLoraModel",
+  "label": "Load LoRA (Model)"
+ },
+ {
+  "type": "file",
+  "name": "LoadLoraTextEncoder",
+  "label": "Load LoRA (Text Encoder)"
+ },
+ {
+  "type": "file",
+  "name": "LoadMediaPipeFaceLandmarker",
+  "label": "加载 MediaPipe 人脸标记器"
+ },
+ {
+  "type": "file",
+  "name": "LoadMoGeModel",
+  "label": "加载 MoGe 模型"
+ },
+ {
+  "type": "file",
+  "name": "LoraLoader",
+  "label": "加载LoRA"
+ },
+ {
+  "type": "file",
+  "name": "LoraLoaderBypass",
+  "label": "加载LoRA（旁路）（用于调试）"
+ },
+ {
+  "type": "file",
+  "name": "LoraLoaderBypassModelOnly",
+  "label": "加载LoRA（旁路，仅模型）（用于调试）"
+ },
+ {
+  "type": "file",
+  "name": "LoraLoaderModelOnly",
+  "label": "LoRA加载器（仅模型）"
+ },
+ {
+  "type": "file",
+  "name": "LoraModelLoader",
+  "label": "加载 LoRA 模型"
+ },
+ {
+  "type": "file",
+  "name": "LTXAVTextEncoderLoader",
+  "label": "LTXV音频文本编码器加载器"
+ },
+ {
+  "type": "file",
+  "name": "LTXVAudioVAELoader",
+  "label": "LTXV音频VAE加载器"
+ },
+ {
+  "type": "file",
+  "name": "ModelPatchLoader",
+  "label": "加载模型补丁"
+ },
+ {
+  "type": "file",
+  "name": "OpticalFlowLoader",
+  "label": "加载光流模型"
+ },
+ {
+  "type": "file",
+  "name": "PhotoMakerLoader",
+  "label": "PhotoMaker加载器"
+ },
+ {
+  "type": "file",
+  "name": "QuadrupleCLIPLoader",
+  "label": "四重CLIP加载器"
+ },
+ {
+  "type": "file",
+  "name": "StyleModelLoader",
+  "label": "加载风格模型"
+ },
+ {
+  "type": "file",
+  "name": "TripleCLIPLoader",
+  "label": "三重CLIP加载器"
+ },
+ {
+  "type": "file",
+  "name": "unCLIPCheckpointLoader",
+  "label": "unCLIPCheckpoint加载器"
+ },
+ {
+  "type": "file",
+  "name": "UNETLoader",
+  "label": "UNet加载器"
+ },
+ {
+  "type": "file",
+  "name": "UpscaleModelLoader",
+  "label": "加载放大模型"
+ },
+ {
+  "type": "file",
+  "name": "VAELoader",
+  "label": "加载VAE"
+ },
+ {
+  "type": "file",
+  "name": "CheckpointSave",
+  "label": "保存Checkpoint"
+ },
+ {
+  "type": "file",
+  "name": "CLIPMergeAdd",
+  "label": "CLIP相加"
+ },
+ {
+  "type": "file",
+  "name": "CLIPMergeSimple",
+  "label": "ClipMergeSimple"
+ },
+ {
+  "type": "file",
+  "name": "CLIPMergeSubtract",
+  "label": "CLIP相减"
+ },
+ {
+  "type": "file",
+  "name": "CLIPSave",
+  "label": "ClipSave"
+ },
+ {
+  "type": "file",
+  "name": "ImageOnlyCheckpointSave",
+  "label": "保存Checkpoint（仅图像）"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeAdd",
+  "label": "模型相加"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeBlocks",
+  "label": "模型融合（分块）"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeSimple",
+  "label": "模型融合（简易）"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeSubtract",
+  "label": "模型相减"
+ },
+ {
+  "type": "file",
+  "name": "ModelSave",
+  "label": "保存模型"
+ },
+ {
+  "type": "file",
+  "name": "SaveLoRA",
+  "label": "保存 LoRA"
+ },
+ {
+  "type": "file",
+  "name": "VAESave",
+  "label": "保存VAE"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeAuraflow",
+  "label": "模型融合（Auraflow ）"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeCosmos14B",
+  "label": "模型融合（Cosmos14B）"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeCosmos7B",
+  "label": "模型融合（COsmos7B）"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeCosmosPredict2_14B",
+  "label": "模型融合（CosmosPredict2_14B）"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeCosmosPredict2_2B",
+  "label": "模型融合（CosmosPredict2_2B）"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeFlux1",
+  "label": "模型融合（Flux1）"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeKrea2",
+  "label": "ModelMergeKrea2"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeLTXV",
+  "label": "模型融合（LTXV）"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeMochiPreview",
+  "label": "模型融合（Mochi预览）"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeQwenImage",
+  "label": "模型融合Qwen图像"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeSD1",
+  "label": "模型融合（SD1）"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeSD2",
+  "label": "模型合并 SD2"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeSD35_Large",
+  "label": "模型融合（SD35_大）"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeSD3_2B",
+  "label": "模型融合（SD3_2B）"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeSDXL",
+  "label": "模型融合（SDXL）"
+ },
+ {
+  "type": "file",
+  "name": "ModelMergeWAN2_1",
+  "label": "模型融合（WAN2.1）"
+ },
+ {
+  "type": "file",
+  "name": "BlockSparseAttention",
+  "label": "模型稀疏注意力"
+ },
+ {
+  "type": "file",
+  "name": "ContextWindowsManual",
+  "label": "上下文窗口（手动）"
+ },
+ {
+  "type": "file",
+  "name": "LTXVContextWindows",
+  "label": "LTXV上下文窗口"
+ },
+ {
+  "type": "file",
+  "name": "ModelAttentionBackend",
+  "label": "模型注意力后端"
+ },
+ {
+  "type": "file",
+  "name": "ModelNoiseScale",
+  "label": "模型噪声尺度"
+ },
+ {
+  "type": "file",
+  "name": "ModelSamplingAuraFlow",
+  "label": "采样算法（AuraFlow）"
+ },
+ {
+  "type": "file",
+  "name": "ModelSamplingContinuousEDM",
+  "label": "采样算法（连续EDM）"
+ },
+ {
+  "type": "file",
+  "name": "ModelSamplingContinuousV",
+  "label": "采样算法（连续V）"
+ },
+ {
+  "type": "file",
+  "name": "ModelSamplingDiscrete",
+  "label": "采样算法（离散）"
+ },
+ {
+  "type": "file",
+  "name": "RenormCFG",
+  "label": "RenormCFG"
+ },
+ {
+  "type": "file",
+  "name": "RescaleCFG",
+  "label": "缩放CFG"
+ },
+ {
+  "type": "file",
+  "name": "ScaleROPE",
+  "label": "缩放ROPE"
+ },
+ {
+  "type": "file",
+  "name": "WanContextWindowsManual",
+  "label": "WAN上下文窗口（手动）"
+ },
+ {
+  "type": "file",
+  "name": "ZImageFunControlnet",
+  "label": "ZImageFunControlnet"
+ },
+ {
+  "type": "file",
+  "name": "AnimaLLLiteApply",
+  "label": "应用 Anima LLLite"
+ },
+ {
+  "type": "file",
+  "name": "ChromaRadianceOptions",
+  "label": "ChromaRadiance选项"
+ },
+ {
+  "type": "file",
+  "name": "ModelSamplingFlux",
+  "label": "采样算法（Flux）"
+ },
+ {
+  "type": "file",
+  "name": "USOStyleReference",
+  "label": "USO风格参考"
+ },
+ {
+  "type": "file",
+  "name": "HiDreamO1PatchSeamSmoothing",
+  "label": "HiDream-O1 补丁缝隙平滑"
+ },
+ {
+  "type": "file",
+  "name": "ModelSamplingLTXV",
+  "label": "采样算法（LTXV）"
+ },
+ {
+  "type": "file",
+  "name": "MiniMaxH3FunControlNetApply",
+  "label": "应用 MiniMax H3 Fun ControlNet"
+ },
+ {
+  "type": "file",
+  "name": "MiniMaxH3SigmaShift",
+  "label": "MiniMax H3 Sigma Shift"
+ },
+ {
+  "type": "file",
+  "name": "QwenImageDiffsynthControlnet",
+  "label": "QwenImageDiffsynthControlnet"
+ },
+ {
+  "type": "file",
+  "name": "SenseNovaSamplingOptions",
+  "label": "SenseNova 采样选项"
+ },
+ {
+  "type": "file",
+  "name": "ModelSamplingStableCascade",
+  "label": "采样算法（Stable Cascade）"
+ },
+ {
+  "type": "file",
+  "name": "ModelSamplingSD3",
+  "label": "采样算法（SD3）"
+ },
+ {
+  "type": "file",
+  "name": "SUPIRApply",
+  "label": "SUPIRApply"
+ },
+ {
+  "type": "file",
+  "name": "Epsilon Scaling",
+  "label": "Epsilon缩放"
+ },
+ {
+  "type": "file",
+  "name": "FreeU",
+  "label": "FreeU"
+ },
+ {
+  "type": "file",
+  "name": "FreeU_V2",
+  "label": "FreeU_V2"
+ },
+ {
+  "type": "file",
+  "name": "HyperTile",
+  "label": "超分块HyperTile"
+ },
+ {
+  "type": "file",
+  "name": "PatchModelAddDownscale",
+  "label": "收缩模型UNET（Kohya Deep Shrink）"
+ },
+ {
+  "type": "file",
+  "name": "PerturbedAttentionGuidance",
+  "label": "PAG注意力引导"
+ },
+ {
+  "type": "file",
+  "name": "TemporalScoreRescaling",
+  "label": "TSR - 时序分数重缩放"
+ },
+ {
+  "type": "file",
+  "name": "TomePatchModel",
+  "label": "Tome合并模型Token"
+ },
+ {
+  "type": "file",
+  "name": "WanUni3CControlnetApply",
+  "label": "应用 Wan Uni3C ControlNet"
+ },
+ {
+  "type": "file",
+  "name": "LoadTrainingDataset",
+  "label": "加载训练数据集"
+ },
+ {
+  "type": "file",
+  "name": "LossGraphNode",
+  "label": "绘制损失图"
+ },
+ {
+  "type": "file",
+  "name": "MakeTrainingDataset",
+  "label": "制作训练数据集"
+ },
+ {
+  "type": "file",
+  "name": "ResolutionBucket",
+  "label": "分辨率 Bucket"
+ },
+ {
+  "type": "file",
+  "name": "SaveTrainingDataset",
+  "label": "保存训练数据集"
+ },
+ {
+  "type": "file",
+  "name": "TrainLoraNode",
+  "label": "训练 LoRA"
+ }
+]

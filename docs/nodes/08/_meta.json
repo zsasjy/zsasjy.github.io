@@ -1,0 +1,77 @@
+[
+ {
+  "type": "file",
+  "name": "AudioAdjustVolume",
+  "label": "音频调整音量"
+ },
+ {
+  "type": "file",
+  "name": "AudioConcat",
+  "label": "音频拼接"
+ },
+ {
+  "type": "file",
+  "name": "AudioEqualizer3Band",
+  "label": "音频均衡器（三段）"
+ },
+ {
+  "type": "file",
+  "name": "AudioMerge",
+  "label": "音频合并"
+ },
+ {
+  "type": "file",
+  "name": "EmptyAudio",
+  "label": "空音频"
+ },
+ {
+  "type": "file",
+  "name": "JoinAudioChannels",
+  "label": "音频通道合并"
+ },
+ {
+  "type": "file",
+  "name": "LoadAudio",
+  "label": "加载音频"
+ },
+ {
+  "type": "file",
+  "name": "PreviewAudio",
+  "label": "预览音频"
+ },
+ {
+  "type": "file",
+  "name": "RecordAudio",
+  "label": "录制音频"
+ },
+ {
+  "type": "file",
+  "name": "SaveAudio",
+  "label": "保存音频"
+ },
+ {
+  "type": "file",
+  "name": "SaveAudioAdvanced",
+  "label": "保存音频（高级）"
+ },
+ {
+  "type": "file",
+  "name": "SaveAudioMP3",
+  "label": "保存音频 (MP3)"
+ },
+ {
+  "type": "file",
+  "name": "SaveAudioOpus",
+  "label": "保存音频 (Opus)"
+ },
+ {
+  "type": "file",
+  "name": "SplitAudioChannels",
+  "label": "分离音频通道"
+ },
+ {
+  "type": "file",
+  "name": "TrimAudioDuration",
+  "label": "修剪音频时长"
+ }
+]

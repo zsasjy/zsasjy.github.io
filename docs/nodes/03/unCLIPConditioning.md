@@ -1,0 +1,43 @@
+---
+title: "unCLIP条件（unCLIPConditioning）"
+description: "在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。"
+sidebar: false
+---
+
+<div class="node-meta"><code>unCLIPConditioning</code><span>model/conditioning</span><span>角色：条件修饰</span></div>
+
+此节点旨在将 CLIP 视觉输出整合到条件处理过程中，根据指定的强度和噪声增强参数调整这些输出的影响。它通过视觉上下文丰富条件处理，从而增强生成过程。
+
+## 参数
+
+| 参数 | 类型 | 默认 / 范围 | 说明 |
+| --- | --- | --- | --- |
+| `conditioning` | CONDITIONING · 条件 | —（连线输入） | 文本/图像编码后的条件张量。 |
+| `clip_vision_output` | CLIP_VISION_OUTPUT | —（连线输入） | 把提示词编码成条件的文本塔，必须与模型家族匹配。 |
+| `strength` | FLOAT | -10.0 ~ 10.0，步长 0.01 | 该节点作用的整体强度，1.0 为默认，0 相当于旁路。 |
+| `noise_augmentation` | FLOAT | 0.0 ~ 1.0，步长 0.01 | 需接入 RandomNoise / DisableNoise 等噪声节点，自定义采样流程必填。 |
+
+## 输出
+
+| 输出 | 类型 | 说明 |
+| --- | --- | --- |
+| 条件 | CONDITIONING | 条件 |
+
+## 怎么接
+
+- **上游**：CLIPTextEncode / 条件节点
+- **下游**：KSampler.positive / negative
+- **接线**：上游接 CLIPTextEncode 出来的条件，输出继续接 KSampler 的 `positive`/`negative`；多个条件修饰可以串联，后面的会覆盖或叠加前面的区域/强度设置。
+
+## 使用案例
+
+属于「条件修饰」类节点，向下游提供条件，最终进采样器的 positive 或 negative。从 `conditioning`、`clip_vision_output`、`strength`（1.0） 开始填就能跑起来。典型接法：`CLIPTextEncode` → 本节点 → `KSampler.positive`。输出类型是 CONDITIONING，只能接同类型的输入端口，颜色对不上就是接错了。
+
+## 端口与连线示意
+
+![unCLIPConditioning 端口与连线示意](/svg/unCLIPConditioning.svg)
+
+## 同类节点
+
+[ClipSetLastLayer](/nodes/03/CLIPSetLastLayer) · [ClipTextEncode](/nodes/03/CLIPTextEncode) · [CLIP视觉编码](/nodes/03/CLIPVisionEncode) · [内补模型条件](/nodes/03/InpaintModelConditioning) · [参考Latent](/nodes/03/ReferenceLatent) · [应用风格模型](/nodes/03/StyleModelApply) · [音频编码器编码](/nodes/03/AudioEncoderEncode) · [CLIP文本编码(ControlNet)](/nodes/03/CLIPTextEncodeControlnet) · [规格化视频Latent](/nodes/03/NormalizeVideoLatentStart) · [PiD 条件处理](/nodes/03/PiDConditioning) · [多参考潜空间](/nodes/03/ReferenceMultiLatent) · [ReferenceTimbreAudio](/nodes/03/ReferenceTimbreAudio)
+

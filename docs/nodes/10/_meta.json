@@ -1,0 +1,137 @@
+[
+ {
+  "type": "file",
+  "name": "LoopIteration",
+  "label": "LoopIteration"
+ },
+ {
+  "type": "file",
+  "name": "LoopProgress",
+  "label": "LoopProgress"
+ },
+ {
+  "type": "file",
+  "name": "LoopResult",
+  "label": "LoopResult"
+ },
+ {
+  "type": "file",
+  "name": "ColorToRGBInt",
+  "label": "颜色转RGB整数"
+ },
+ {
+  "type": "file",
+  "name": "ComfyMathExpression",
+  "label": "数学表达式"
+ },
+ {
+  "type": "file",
+  "name": "ComfyNumberConvert",
+  "label": "数字转换"
+ },
+ {
+  "type": "file",
+  "name": "CreateBoundingBoxes",
+  "label": "创建边界框"
+ },
+ {
+  "type": "file",
+  "name": "CreateList",
+  "label": "创建列表"
+ },
+ {
+  "type": "file",
+  "name": "CurveEditor",
+  "label": "曲线编辑器"
+ },
+ {
+  "type": "file",
+  "name": "CustomCombo",
+  "label": "自定义组合"
+ },
+ {
+  "type": "file",
+  "name": "GetItemFromList",
+  "label": "GetItemFromList"
+ },
+ {
+  "type": "file",
+  "name": "ImageHistogram",
+  "label": "图像直方图"
+ },
+ {
+  "type": "file",
+  "name": "PreviewAny",
+  "label": "预览任意"
+ },
+ {
+  "type": "file",
+  "name": "ResolutionSelector",
+  "label": "分辨率选择器"
+ },
+ {
+  "type": "file",
+  "name": "SeedNode",
+  "label": "种子"
+ },
+ {
+  "type": "file",
+  "name": "ComfyAndNode",
+  "label": "与"
+ },
+ {
+  "type": "file",
+  "name": "ComfyNotNode",
+  "label": "非"
+ },
+ {
+  "type": "file",
+  "name": "ComfyOrNode",
+  "label": "或"
+ },
+ {
+  "type": "file",
+  "name": "ComfySwitchNode",
+  "label": "切换"
+ },
+ {
+  "type": "file",
+  "name": "EndLoop",
+  "label": "EndLoop"
+ },
+ {
+  "type": "file",
+  "name": "StartLoop",
+  "label": "StartLoop"
+ },
+ {
+  "type": "file",
+  "name": "PrimitiveBoolean",
+  "label": "布尔值"
+ },
+ {
+  "type": "file",
+  "name": "PrimitiveBoundingBox",
+  "label": "边界框"
+ },
+ {
+  "type": "file",
+  "name": "PrimitiveFloat",
+  "label": "浮点数"
+ },
+ {
+  "type": "file",
+  "name": "PrimitiveInt",
+  "label": "整数"
+ },
+ {
+  "type": "file",
+  "name": "PrimitiveString",
+  "label": "字符串"
+ },
+ {
+  "type": "file",
+  "name": "PrimitiveStringMultiline",
+  "label": "字符串（多行）"
+ }
+]

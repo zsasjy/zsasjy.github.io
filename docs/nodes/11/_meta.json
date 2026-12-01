@@ -1,0 +1,207 @@
+[
+ {
+  "type": "file",
+  "name": "BuildPoseFile",
+  "label": "创建 3D 动画文件"
+ },
+ {
+  "type": "file",
+  "name": "CameraAngle",
+  "label": "Compose Camera Angle Prompt"
+ },
+ {
+  "type": "file",
+  "name": "CreateCameraInfo",
+  "label": "创建相机信息"
+ },
+ {
+  "type": "file",
+  "name": "Get3DComponents",
+  "label": "获取 3D 组件"
+ },
+ {
+  "type": "file",
+  "name": "Load3D",
+  "label": "加载3D"
+ },
+ {
+  "type": "file",
+  "name": "Load3DAdvanced",
+  "label": "加载3D（高级）"
+ },
+ {
+  "type": "file",
+  "name": "MeshToFile3D",
+  "label": "创建 3D 文件（来自网格）"
+ },
+ {
+  "type": "file",
+  "name": "Preview3D",
+  "label": "预览3D"
+ },
+ {
+  "type": "file",
+  "name": "Preview3DAdvanced",
+  "label": "3D 预览（高级）"
+ },
+ {
+  "type": "file",
+  "name": "PreviewGaussianSplat",
+  "label": "预览 Splat"
+ },
+ {
+  "type": "file",
+  "name": "PreviewPointCloud",
+  "label": "预览点云"
+ },
+ {
+  "type": "file",
+  "name": "Save3DAdvanced",
+  "label": "保存 3D（高级）"
+ },
+ {
+  "type": "file",
+  "name": "SaveGaussianSplat",
+  "label": "保存 Splat"
+ },
+ {
+  "type": "file",
+  "name": "SaveGLB",
+  "label": "保存GLB"
+ },
+ {
+  "type": "file",
+  "name": "SavePointCloud",
+  "label": "保存点云"
+ },
+ {
+  "type": "file",
+  "name": "VoxelToMesh",
+  "label": "体素到网格"
+ },
+ {
+  "type": "file",
+  "name": "VoxelToMeshBasic",
+  "label": "体素到网格（基础）"
+ },
+ {
+  "type": "file",
+  "name": "DecimateMesh",
+  "label": "网格简化"
+ },
+ {
+  "type": "file",
+  "name": "FillHoles",
+  "label": "填充孔洞"
+ },
+ {
+  "type": "file",
+  "name": "GetMeshInfo",
+  "label": "获取网格信息"
+ },
+ {
+  "type": "file",
+  "name": "MergeMeshes",
+  "label": "合并网格"
+ },
+ {
+  "type": "file",
+  "name": "MeshSmoothNormals",
+  "label": "平滑网格法线"
+ },
+ {
+  "type": "file",
+  "name": "PaintMesh",
+  "label": "为网格着色"
+ },
+ {
+  "type": "file",
+  "name": "RemeshMesh",
+  "label": "重新网格化网格（窄带 DC）"
+ },
+ {
+  "type": "file",
+  "name": "RenderMesh",
+  "label": "渲染网格"
+ },
+ {
+  "type": "file",
+  "name": "RotateMesh",
+  "label": "旋转网格"
+ },
+ {
+  "type": "file",
+  "name": "WeldVertices",
+  "label": "焊接顶点"
+ },
+ {
+  "type": "file",
+  "name": "File3DToSplat",
+  "label": "获取 Splat"
+ },
+ {
+  "type": "file",
+  "name": "GetSplatCount",
+  "label": "获取 Splat 数量"
+ },
+ {
+  "type": "file",
+  "name": "MergeSplat",
+  "label": "合并 Splats"
+ },
+ {
+  "type": "file",
+  "name": "RenderSplat",
+  "label": "渲染 Splat"
+ },
+ {
+  "type": "file",
+  "name": "SplatToFile3D",
+  "label": "创建 3D 文件（由 Splat）"
+ },
+ {
+  "type": "file",
+  "name": "SplatToMesh",
+  "label": "从 Splat 提取网格"
+ },
+ {
+  "type": "file",
+  "name": "TransformSplat",
+  "label": "变换 Splat"
+ },
+ {
+  "type": "file",
+  "name": "ApplyTextureToMesh",
+  "label": "将纹理应用到网格"
+ },
+ {
+  "type": "file",
+  "name": "BakeAmbientOcclusion",
+  "label": "烘焙环境光遮蔽"
+ },
+ {
+  "type": "file",
+  "name": "BakeNormalMapFromMesh",
+  "label": "从网格烘焙法线贴图"
+ },
+ {
+  "type": "file",
+  "name": "BakeTextureFromVoxel",
+  "label": "从体素烘焙纹理"
+ },
+ {
+  "type": "file",
+  "name": "MeshTextureToImage",
+  "label": "网格纹理转图像"
+ },
+ {
+  "type": "file",
+  "name": "RenderUVAtlas",
+  "label": "渲染 UV 图集"
+ },
+ {
+  "type": "file",
+  "name": "UnwrapMesh",
+  "label": "展开网格 UV"
+ }
+]

@@ -1,0 +1,284 @@
+/* Minimal 主题预设：黑白灰、细边框、柔和圆角（依据 Rspress 官方 Minimal preset 色板） */
+
+:where(:root) {
+  --rp-c-brand: #18181b;
+  --rp-c-brand-light: #3f3f46;
+  --rp-c-brand-lighter: #a1a1aa;
+  --rp-c-brand-dark: #09090b;
+  --rp-c-brand-darker: #000000;
+  --rp-c-brand-tint: rgba(24, 24, 27, 0.06);
+
+  --rp-c-bg: #ffffff;
+  --rp-c-bg-soft: #fafafa;
+  --rp-c-bg-mute: #f4f4f5;
+  --rp-c-bg-alt: #ffffff;
+
+  --rp-c-divider: #d4d4d8;
+  --rp-c-divider-light: #e4e4e7;
+
+  --rp-c-text-0: #09090b;
+  --rp-c-text-1: #18181b;
+  --rp-c-text-2: #52525b;
+  --rp-c-text-3: #71717a;
+  --rp-c-text-4: #a1a1aa;
+
+  --rp-c-link: #18181b;
+  --rp-c-text-code: #18181b;
+  --rp-c-text-code-bg: #f4f4f5;
+  --rp-c-text-code-border: #e4e4e7;
+
+  --rp-code-block-bg: #fafafa;
+  --rp-code-block-border: 1px solid #e4e4e7;
+  --rp-code-block-shadow: none;
+  --rp-code-title-bg: #f4f4f5;
+
+  --rp-home-hero-title-color: #09090b;
+  --rp-home-hero-title-bg: none;
+  --rp-home-hero-secondary-color: #18181b;
+  --rp-home-background-bg: none;
+  --rp-home-feature-bg: #ffffff;
+
+  --rp-radius: 12px;
+  --rp-radius-small: 8px;
+}
+
+:where(html.rp-dark, html.dark) {
+  --rp-c-brand: #fafafa;
+  --rp-c-brand-light: #d4d4d8;
+  --rp-c-brand-lighter: #52525b;
+  --rp-c-brand-dark: #ffffff;
+  --rp-c-brand-darker: #ffffff;
+  --rp-c-brand-tint: rgba(250, 250, 250, 0.08);
+
+  --rp-c-bg: #09090b;
+  --rp-c-bg-soft: #18181b;
+  --rp-c-bg-mute: #27272a;
+  --rp-c-bg-alt: #000000;
+
+  --rp-c-divider: #3f3f46;
+  --rp-c-divider-light: #27272a;
+
+  --rp-c-text-0: #ffffff;
+  --rp-c-text-1: #f4f4f5;
+  --rp-c-text-2: #a1a1aa;
+  --rp-c-text-3: #71717a;
+  --rp-c-text-4: #52525b;
+
+  --rp-c-link: #fafafa;
+  --rp-c-text-code: #f4f4f5;
+  --rp-c-text-code-bg: #18181b;
+  --rp-c-text-code-border: #27272a;
+
+  --rp-code-block-bg: #18181b;
+  --rp-code-block-border: 1px solid #27272a;
+  --rp-code-title-bg: #18181b;
+
+  --rp-home-hero-title-color: #fafafa;
+  --rp-home-hero-title-bg: none;
+  --rp-home-feature-bg: #09090b;
+}
+
+/* 首页：去掉渐变与装饰，只留文字与细线 */
+.rp-home-hero__title,
+.rp-home-hero__title-brand {
+  background: none !important;
+  -webkit-text-fill-color: currentColor !important;
+  color: var(--rp-c-text-0) !important;
+}
+.rp-home-hero__image,
+.rp-home-hero__mask {
+  display: none !important;
+}
+.rp-home-hero {
+  padding-bottom: 28px !important;
+}
+/* features 卡片：只有 article 一层细边框，去掉主题自带的大圆角与二层描边 */
+.rp-home-feature__item,
+.rp-home-feature__item-wrapper {
+  border: 0 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  box-shadow: none !important;
+}
+.rp-home-feature__card {
+  border: 1px solid var(--rp-c-divider-light) !important;
+  border-radius: 14px !important;
+  background: var(--rp-c-bg) !important;
+  box-shadow: none !important;
+  transition: border-color 0.18s ease;
+}
+.rp-home-feature__item:hover .rp-home-feature__card {
+  border-color: var(--rp-c-text-3) !important;
+}
+.rp-home-feature__icon {
+  border-width: 1px !important;
+  border-radius: 12px !important;
+  background: var(--rp-c-bg-soft) !important;
+}
+.rp-home-feature__item__shine,
+.rp-home-feature__item-wrapper::before,
+.rp-home-feature__item-wrapper::after {
+  display: none !important;
+  background: none !important;
+  content: none !important;
+}
+
+/* 正文 */
+.rp-doc h1 {
+  font-weight: 600;
+  letter-spacing: -0.2px;
+}
+.rp-doc h2 {
+  margin-top: 2.2em;
+  padding-top: 1.1em;
+  border-top: 1px solid var(--rp-c-divider-light);
+  border-bottom: none;
+  font-weight: 600;
+}
+.rp-doc table {
+  font-size: 13.5px;
+  border-collapse: collapse;
+}
+.rp-doc table th {
+  background: var(--rp-c-bg-soft);
+  font-weight: 600;
+  border-bottom: 1px solid var(--rp-c-divider);
+}
+.rp-doc table td,
+.rp-doc table th {
+  border-left: none;
+  border-right: none;
+}
+.rp-doc code {
+  border-radius: 5px;
+}
+.rp-doc img {
+  border-radius: 10px;
+}
+
+/* 侧栏：去掉分隔装饰，选中项纯黑/纯白 */
+.rp-sidebar-item {
+  border-radius: 7px;
+}
+.rp-sidebar-item.active {
+  background: var(--rp-c-bg-mute);
+  color: var(--rp-c-text-0);
+  font-weight: 600;
+}
+
+/* 页面内自定义元素 */
+.node-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 14px;
+  margin: 4px 0 20px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: var(--rp-c-text-3);
+  background: var(--rp-c-bg-soft);
+  border: 1px solid var(--rp-c-divider-light);
+  border-radius: 10px;
+}
+.node-meta code {
+  font-size: 12px;
+  padding: 1px 6px;
+  border-radius: 5px;
+  background: var(--rp-c-bg-mute);
+  color: var(--rp-c-text-1);
+}
+.node-meta .star {
+  color: var(--rp-c-text-0);
+  font-weight: 700;
+}
+.catpath {
+  display: inline-block;
+  font-size: 12px;
+  color: var(--rp-c-text-3);
+  margin: -6px 0 8px;
+}
+.figcap {
+  text-align: center;
+  font-size: 12.5px;
+  color: var(--rp-c-text-3);
+  margin-top: -4px;
+}
+
+/* --- 修正 --- */
+:where(:root) {
+  --rp-c-white: #ffffff;
+  --rp-c-black: #000000;
+}
+
+/* h2 不要分隔线，只留留白（Minimal: showDividers = false） */
+.rp-doc h2 {
+  border-top: none !important;
+  border-bottom: none !important;
+  padding-top: 0 !important;
+  margin-top: 2.4em;
+}
+
+/* 主按钮：纯黑底白字，避免变量缺失导致黑字黑底 */
+.rp-button--brand {
+  background: #18181b !important;
+  color: #ffffff !important;
+  border: 1px solid #18181b !important;
+}
+.rp-button--brand:hover {
+  background: #3f3f46 !important;
+  border-color: #3f3f46 !important;
+}
+.rp-button--alt {
+  background: transparent !important;
+  color: var(--rp-c-text-1) !important;
+  border: 1px solid var(--rp-c-divider) !important;
+}
+.rp-button--alt:hover {
+  border-color: var(--rp-c-text-2) !important;
+}
+html.rp-dark .rp-button--brand {
+  background: #fafafa !important;
+  color: #09090b !important;
+  border-color: #fafafa !important;
+}
+
+/* 参数表：类型列不折行 */
+.rp-doc table td:nth-child(2) {
+  white-space: nowrap;
+}
+
+/* 表格更紧凑 */
+.rp-doc table td,
+.rp-doc table th {
+  padding: 9px 12px;
+}
+
+/* h2 彻底去掉任何分隔线与伪元素 */
+.rp-doc h2,
+.rp-doc h2.rp-toc-include {
+  border: 0 !important;
+  border-top: 0 !important;
+  border-bottom: 0 !important;
+  background: none !important;
+  background-image: none !important;
+  padding-top: 0 !important;
+  margin-top: 2.6em !important;
+}
+.rp-doc h2::before,
+.rp-doc h2::after {
+  content: none !important;
+  display: none !important;
+  border: 0 !important;
+  background: none !important;
+}
+
+/* 宽图容器：横向滚动，避免缩小到看不清 */
+.fig-scroll {
+  overflow-x: auto;
+  margin: 20px 0 24px;
+  border-radius: 12px;
+}
+.fig-scroll img {
+  min-width: 900px;
+  max-width: none;
+}

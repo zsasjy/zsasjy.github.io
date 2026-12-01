@@ -1,0 +1,42 @@
+---
+title: "Diffusers加载器（DiffusersLoader）"
+description: "模型链的起点：把磁盘权重读进显存，向下游供应 MODEL（可同时供应 CLIP、VAE）。"
+sidebar: false
+---
+
+<div class="node-meta"><code>DiffusersLoader</code><span>model/loaders</span><span>角色：模型加载</span><span class="star">★ 常用节点</span></div>
+
+DiffusersLoader 节点用于加载以 diffusers 格式保存的预训练模型。它会搜索配置的 `diffusers` 文件夹，查找包含 `model_index.json` 文件的目录，让您选择其中一个，并将其加载为流程中使用的 MODEL、CLIP 和 VAE 组件。此节点已弃用，但保留用于兼容 Hugging Face diffusers 模型。
+
+## 参数
+
+| 参数 | 类型 | 默认 / 范围 | 说明 |
+| --- | --- | --- | --- |
+| `model_path` | COMBO | 文件/选项（运行时列出） | 本地权重路径。 |
+
+## 输出
+
+| 输出 | 类型 | 说明 |
+| --- | --- | --- |
+| 扩散模型 | MODEL | 扩散模型 |
+| 文本编码器 | CLIP | 文本编码器 |
+| 自编码器 | VAE | 自编码器 |
+
+## 怎么接
+
+- **上游**：—
+- **下游**：KSampler / 下一个补丁节点
+- **接线**：输出 `MODEL` 接 KSampler 的 `model`（中间可插入 LoRA / 补丁节点）；模型家族必须与后面用的 CLIP、VAE、ControlNet 一致。
+
+## 使用案例
+
+属于「模型加载」类节点，向下游提供可采样的模型对象。从 `model_path`（文件/选项（运行时列出）） 开始填就能跑起来。输出通常接 `KSampler`。输出类型是 MODEL，只能接同类型的输入端口，颜色对不上就是接错了。
+
+## 端口与连线示意
+
+![DiffusersLoader 端口与连线示意](/svg/DiffusersLoader.svg)
+
+## 同类节点
+
+[ClipLoader](/nodes/01/CLIPLoader) · [加载CLIP视觉](/nodes/01/CLIPVisionLoader) · [Ckeckpoint加载器（已弃用）](/nodes/01/CheckpointLoader) · [Checkpoint加载器（简易）](/nodes/01/CheckpointLoaderSimple) · [加载ControlNet模型](/nodes/01/ControlNetLoader) · [加载ControlNet模型（diff）](/nodes/01/DiffControlNetLoader) · [双CLIP加载器](/nodes/01/DualCLIPLoader) · [超网络加载器](/nodes/01/HypernetworkLoader) · [Checkpoint加载器（仅图像）](/nodes/01/ImageOnlyCheckpointLoader) · [加载LoRA](/nodes/01/LoraLoader) · [LoRA加载器（仅模型）](/nodes/01/LoraLoaderModelOnly) · [加载风格模型](/nodes/01/StyleModelLoader)
+

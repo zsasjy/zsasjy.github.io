@@ -1,0 +1,53 @@
+---
+title: "预览 Splat（PreviewGaussianSplat）"
+description: "工作流终点：把结果写盘并回传前端预览。"
+sidebar: false
+---
+
+<div class="node-meta"><code>PreviewGaussianSplat</code><span>3d</span><span>角色：输出落盘</span></div>
+
+PreviewGaussianSplat 节点在预览窗口中显示 3D 高斯泼溅文件，而不会将其保存到 ComfyUI 输出目录。它接受各种高斯泼溅格式的 3D 模型文件，保存一份临时副本用于预览，并将模型数据传递出去，以便在工作流中进一步处理。此节点被标记为实验性节点，并作为输出节点使用。
+
+## 参数
+
+| 参数 | 类型 | 默认 / 范围 | 说明 |
+| --- | --- | --- | --- |
+| `model_3d` | FILE_3D_SPLAT_ANY,FILE_3D_PLY,FILE_3D_SPLAT,FILE_3D_SPZ,FILE_3D_KSPLAT | —（连线输入） | 输入的 3D 高斯泼溅文件，原样传递。 |
+| `viewport_state` | LOAD_3D | —（连线输入） | 3D 视口的当前状态，包括相机和模型信息。 |
+| `width` | INT | 1 ~ 4096 | 预览渲染的宽度。 |
+| `height` | INT | 1 ~ 4096 | 预览渲染的高度。 |
+| `model_3d_info`（选填） | LOAD3D_MODEL_INFO | —（连线输入） | 关于 3D 模型的元数据信息，来自输入或从视口状态推导得到。 |
+| `camera_info`（选填） | LOAD3D_CAMERA | —（连线输入） | 用于预览的相机信息，来自输入或从视口状态推导得到。 |
+
+## 输出
+
+| 输出 | 类型 | 说明 |
+| --- | --- | --- |
+| model_3d | FILE_3D_SPLAT_ANY | FILE_3D_SPLAT_ANY |
+| model_3d_info | LOAD3D_MODEL_INFO | LOAD3D_MODEL_INFO |
+| camera_info | LOAD3D_CAMERA | LOAD3D_CAMERA |
+| width | INT | 整数 |
+| height | INT | 整数 |
+
+## 怎么接
+
+- **上游**：VAEDecode / CreateVideo / SaveAudio
+- **下游**：—（终点）
+- **接线**：把 `model_3d` 接进来即完成收尾：结果写入 `output/` 目录，并在节点上直接显示预览。需要保留元数据时，PNG 会把整份工作流写进文件，拖回 ComfyUI 即可复现。
+
+## 使用案例
+
+从 `model_3d`、`viewport_state`、`width`（1024） 开始填就能跑起来。典型上游是 `VAEDecode`。注意：宽高必须是 8 的倍数；SDXL 建议总像素约 1024²，Flux 建议 1MP 左右。
+
+## 端口与连线示意
+
+![PreviewGaussianSplat 端口与连线示意](/svg/PreviewGaussianSplat.svg)
+
+## 实战提示
+
+- 宽高必须是 8 的倍数；SDXL 建议总像素约 1024²，Flux 建议 1MP 左右。
+
+## 同类节点
+
+[加载3D](/nodes/11/Load3D) · [预览3D](/nodes/11/Preview3D) · [保存GLB](/nodes/11/SaveGLB) · [保存 Splat](/nodes/11/SaveGaussianSplat) · [创建 3D 动画文件](/nodes/11/BuildPoseFile) · [Compose Camera Angle Prompt](/nodes/11/CameraAngle) · [创建相机信息](/nodes/11/CreateCameraInfo) · [获取 3D 组件](/nodes/11/Get3DComponents) · [加载3D（高级）](/nodes/11/Load3DAdvanced) · [创建 3D 文件（来自网格）](/nodes/11/MeshToFile3D) · [3D 预览（高级）](/nodes/11/Preview3DAdvanced) · [预览点云](/nodes/11/PreviewPointCloud)
+

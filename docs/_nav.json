@@ -1,0 +1,27 @@
+[
+ {
+  "text": "教程",
+  "link": "/tutorials/",
+  "activeMatch": "^/tutorials/"
+ },
+ {
+  "text": "案例",
+  "link": "/cases/",
+  "activeMatch": "^/cases/"
+ },
+ {
+  "text": "指南",
+  "link": "/guide/reading",
+  "activeMatch": "^/guide/"
+ },
+ {
+  "text": "章节目录",
+  "link": "/chapters/01-model-loading",
+  "activeMatch": "^/chapters/"
+ },
+ {
+  "text": "节点索引",
+  "link": "/nodes/index.html",
+  "activeMatch": "^/nodes/"
+ }
+]

@@ -1,0 +1,142 @@
+[
+ {
+  "type": "file",
+  "name": "AddTextPrefix",
+  "label": "文本前添加"
+ },
+ {
+  "type": "file",
+  "name": "AddTextSuffix",
+  "label": "文本后添加"
+ },
+ {
+  "type": "file",
+  "name": "BuildJsonPromptIdeogram",
+  "label": "构建 JSON 提示（Ideogram）"
+ },
+ {
+  "type": "file",
+  "name": "CaseConverter",
+  "label": "大小写转换器"
+ },
+ {
+  "type": "file",
+  "name": "ConvertArrayToString",
+  "label": "数组转字符串"
+ },
+ {
+  "type": "file",
+  "name": "ConvertDictionaryToString",
+  "label": "字典转字符串"
+ },
+ {
+  "type": "file",
+  "name": "JsonExtractString",
+  "label": "从JSON提取字符串"
+ },
+ {
+  "type": "file",
+  "name": "MergeTextLists",
+  "label": "融合文本序列"
+ },
+ {
+  "type": "file",
+  "name": "RegexExtract",
+  "label": "正则表达式提取"
+ },
+ {
+  "type": "file",
+  "name": "RegexMatch",
+  "label": "正则表达式匹配"
+ },
+ {
+  "type": "file",
+  "name": "RegexReplace",
+  "label": "正则表达式替换"
+ },
+ {
+  "type": "file",
+  "name": "ReplaceText",
+  "label": "替换文本"
+ },
+ {
+  "type": "file",
+  "name": "SaveText",
+  "label": "保存文本"
+ },
+ {
+  "type": "file",
+  "name": "StringCompare",
+  "label": "比较"
+ },
+ {
+  "type": "file",
+  "name": "StringConcatenate",
+  "label": "连接"
+ },
+ {
+  "type": "file",
+  "name": "StringContains",
+  "label": "包含"
+ },
+ {
+  "type": "file",
+  "name": "StringFormat",
+  "label": "格式化文本"
+ },
+ {
+  "type": "file",
+  "name": "StringLength",
+  "label": "长度"
+ },
+ {
+  "type": "file",
+  "name": "StringReplace",
+  "label": "替换"
+ },
+ {
+  "type": "file",
+  "name": "StringSubstring",
+  "label": "子字符串"
+ },
+ {
+  "type": "file",
+  "name": "StringTrim",
+  "label": "修剪"
+ },
+ {
+  "type": "file",
+  "name": "StripWhitespace",
+  "label": "清理空字符"
+ },
+ {
+  "type": "file",
+  "name": "TextGenerate",
+  "label": "TextGenerate"
+ },
+ {
+  "type": "file",
+  "name": "TextGenerateLTX2Prompt",
+  "label": "TextGenerateLTX2Prompt"
+ },
+ {
+  "type": "file",
+  "name": "TextOverlay",
+  "label": "绘制文字覆盖"
+ },
+ {
+  "type": "file",
+  "name": "TextToLowercase",
+  "label": "文本半角"
+ },
+ {
+  "type": "file",
+  "name": "TextToUppercase",
+  "label": "文本全角"
+ },
+ {
+  "type": "file",
+  "name": "TruncateText",
+  "label": "截断文本"
+ }
+]

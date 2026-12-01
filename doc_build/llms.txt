@@ -1,0 +1,726 @@
+# ComfyUI 节点完全手册
+
+> ComfyUI v0.42.1 全部 679 个内置节点的中文说明：用途、参数、接线方式与端口示意图。
+
+## 教程
+
+- [基础教程](/tutorials/index.md): 这个栏目解决「第一次打开 ComfyUI 该干什么」的问题：怎么装、界面哪块是干什么的、第一张图怎么出、模型该丢哪个文件夹、提示词怎么写、键位怎么改。 节点细节不在这一栏，那部分去 章节目录 和 全部节点索引 查，每篇都有参数表和端口连线图。
+- [安装与启动](/tutorials/install.md): 装 ComfyUI 有三种主流形态，先按你的情况选一种，别三种混着装 —— 混装最容易出现「明明装了模型却读不到」。 下面按源码安装写，因为它能把你后面可能踩的坑提前暴露出来；桌面版和整合包本质上也是同一套东西，只是帮你把这些步骤做完了。
+- [界面导览](/tutorials/interface.md): ComfyUI 的界面比看起来简单：一块画布，四周四个区域。认清这四块，剩下的操作都顺了。
+- [第一个文生图](/tutorials/first-image.md): 打开 ComfyUI 时画布上默认就有一张文生图工作流。别急着删，它是最小的完整链路，只有 6 个节点，把这条链路看懂，后面所有复杂工作流都是它的扩展。
+- [模型体系与存放](/tutorials/models.md): 「模型放进去了但节点里选不到」是 ComfyUI 新用户第一高频问题，原因几乎都在这两件事上：放错子目录，或者没刷新生效。
+- [提示词写法](/tutorials/prompt.md): ComfyUI 的提示词是「纯文本 → CLIP 编码」的直通管道：你在 CLIPTextEncode 里写的每一个字，都会原样进到文本编码器。它不像某些前端会自动帮你补触发词、自动加权，写什么就是什么。
+- [快捷键大全](/tutorials/shortcuts.md): 下面这套键位不是抄教程抄来的，而是从本机 ComfyUI v0.42.1 前端包里的 coreKeybindings 默认表逐条导出的，共 30 余条内置绑定，和你在「设置 → 快捷键」里看到的初始状态完全一致。 Windows / Linux 按表里的 Ctrl 操作；macOS 上把 Ctrl 换成 Cmd 即可，官方前端已经把这类组合键按平台做了映射。
+
+## 案例
+
+- [案例库](/cases/index.md): 教程讲的是「最小可用」，这里放的是能直接抄去用的完整工作流：每个案例都给出节点链路、逐项参数、常见坑，以及一张按端口画出的连线图。 所有案例只用官方内置节点，不放第三方插件，所以你照着重连一定能跑通，不会卡在「缺少某个自定义节点」。
+- [文生图 · 含 LoRA](/cases/text2img.md): 从一句提示词到一张成品图，中间多插一个 LoRA 加载器。这是所有工作流的母版，其他案例都是在它上面加东西。
+- [图生图 · 重绘](/cases/img2img.md): 给一张图，让模型按提示词在它上面重画。和文生图最大的区别只有一个：不要用空 latent，要用原图编码出来的 latent。
+- [局部重绘 · 遮罩](/cases/inpaint.md): 只改图里框住的那块，其余像素原样保留。换衣服、换表情、去掉画面里的杂物，都靠这套。
+- [高清放大 · 二次采样](/cases/upscale.md): 小图直接拉分辨率会得到重复的肢体和糊掉的脸。正确做法是先按模型原生尺寸出图，再分两步放大：潜空间放大 + 二次采样，最后视需要再叠一道模型放大。
+- [文生视频](/cases/text2video.md): 视频模型和图片模型的结构差别不在「多了什么」，而在一次采样的是一个批次的多帧 latent。理解这一点，链路就很好懂了。
+- [图生视频](/cases/img2video.md): 给一张首帧图，让模型推演出后面几十帧。相比文生视频，它多了「图像条件」这条链路，画面主体和构图由首帧锁死。
+
+## 指南
+
+- [怎么读这本手册](/guide/reading.md): 这本手册覆盖 ComfyUI v0.42.1 的 679 个官方内置节点，按 12 章、150 个分类组织。它不是 API 参考的翻译，而是按"接线的人"的视角写的：一个节点吃进什么、吐出什么、该插在哪一段链路里。
+- [高频报错与排查](/guide/errors.md): 按"现象 → 原因 → 处理"的顺序排列，都是内置节点链路上最常见的几类。
+
+## 章节目录
+
+- [01 模型加载与合并](/chapters/01-model-loading.md): 第 01 章 模型加载与合并：109 个节点
+- [02 采样与引导](/chapters/02-sampling.md): 第 02 章 采样与引导：53 个节点
+- [03 条件编码](/chapters/03-conditioning.md): 第 03 章 条件编码：137 个节点
+- [04 潜空间](/chapters/04-latent.md): 第 04 章 潜空间：81 个节点
+- [05 图像处理](/chapters/05-image.md): 第 05 章 图像处理：98 个节点
+- [06 遮罩与合成](/chapters/06-mask.md): 第 06 章 遮罩与合成：17 个节点
+- [07 视频](/chapters/07-video.md): 第 07 章 视频：20 个节点
+- [08 音频](/chapters/08-audio.md): 第 08 章 音频：15 个节点
+- [09 文本](/chapters/09-text.md): 第 09 章 文本：28 个节点
+- [10 工具与流程控制](/chapters/10-utilities.md): 第 10 章 工具与流程控制：27 个节点
+- [11 3D 与网格](/chapters/11-3d.md): 第 11 章 3D 与网格：41 个节点
+- [12 高级与实验](/chapters/12-advanced.md): 第 12 章 高级与实验：53 个节点
+
+## 节点索引
+
+- [加载音频编码器（AudioEncoderLoader）](/nodes/01/AudioEncoderLoader.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [Ckeckpoint加载器（已弃用）（CheckpointLoader）](/nodes/01/CheckpointLoader.md): 模型链的起点：把磁盘权重读进显存，向下游供应 MODEL（可同时供应 CLIP、VAE）。
+- [Checkpoint加载器（简易）（CheckpointLoaderSimple）](/nodes/01/CheckpointLoaderSimple.md): 模型链的起点：把磁盘权重读进显存，向下游供应 MODEL（可同时供应 CLIP、VAE）。
+- [ClipLoader（CLIPLoader）](/nodes/01/CLIPLoader.md): 为提示词编码准备文本塔，单独加载时输出 CLIP 给 CLIPTextEncode 使用。
+- [加载CLIP视觉（CLIPVisionLoader）](/nodes/01/CLIPVisionLoader.md): 加载 CLIP Vision 权重，用于图像提示、IP-Adapter 类玩法。
+- [加载条件（ConditioningLoader）](/nodes/01/ConditioningLoader.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [加载ControlNet模型（ControlNetLoader）](/nodes/01/ControlNetLoader.md): 加载 ControlNet 权重，输出给条件应用节点。
+- [加载ControlNet模型（diff）（DiffControlNetLoader）](/nodes/01/DiffControlNetLoader.md): 加载 ControlNet 权重，输出给条件应用节点。
+- [Diffusers加载器（DiffusersLoader）](/nodes/01/DiffusersLoader.md): 模型链的起点：把磁盘权重读进显存，向下游供应 MODEL（可同时供应 CLIP、VAE）。
+- [双CLIP加载器（DualCLIPLoader）](/nodes/01/DualCLIPLoader.md): 为提示词编码准备文本塔，单独加载时输出 CLIP 给 CLIPTextEncode 使用。
+- [加载帧插值模型（FrameInterpolationModelLoader）](/nodes/01/FrameInterpolationModelLoader.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [GLIGEN加载器（GLIGENLoader）](/nodes/01/GLIGENLoader.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [超网络加载器（HypernetworkLoader）](/nodes/01/HypernetworkLoader.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [Checkpoint加载器（仅图像）（ImageOnlyCheckpointLoader）](/nodes/01/ImageOnlyCheckpointLoader.md): 模型链的起点：把磁盘权重读进显存，向下游供应 MODEL（可同时供应 CLIP、VAE）。
+- [加载Latent放大模型（LatentUpscaleModelLoader）](/nodes/01/LatentUpscaleModelLoader.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [加载背景移除模型（LoadBackgroundRemovalModel）](/nodes/01/LoadBackgroundRemovalModel.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [Load Depth Anything 3（LoadDA3Model）](/nodes/01/LoadDA3Model.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [Load LoRA (Model)（LoadLoraModel）](/nodes/01/LoadLoraModel.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [Load LoRA (Text Encoder)（LoadLoraTextEncoder）](/nodes/01/LoadLoraTextEncoder.md): 修改文本塔行为（层数、权重、钩子），串在 CLIP → CLIPTextEncode 之间。
+- [加载 MediaPipe 人脸标记器（LoadMediaPipeFaceLandmarker）](/nodes/01/LoadMediaPipeFaceLandmarker.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [加载 MoGe 模型（LoadMoGeModel）](/nodes/01/LoadMoGeModel.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [加载LoRA（LoraLoader）](/nodes/01/LoraLoader.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [加载LoRA（旁路）（用于调试）（LoraLoaderBypass）](/nodes/01/LoraLoaderBypass.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [加载LoRA（旁路，仅模型）（用于调试）（LoraLoaderBypassModelOnly）](/nodes/01/LoraLoaderBypassModelOnly.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [LoRA加载器（仅模型）（LoraLoaderModelOnly）](/nodes/01/LoraLoaderModelOnly.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [加载 LoRA 模型（LoraModelLoader）](/nodes/01/LoraModelLoader.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [LTXV音频文本编码器加载器（LTXAVTextEncoderLoader）](/nodes/01/LTXAVTextEncoderLoader.md): 为提示词编码准备文本塔，单独加载时输出 CLIP 给 CLIPTextEncode 使用。
+- [LTXV音频VAE加载器（LTXVAudioVAELoader）](/nodes/01/LTXVAudioVAELoader.md): 单独加载 VAE 权重，供编码/解码节点使用（换 VAE 可改善色彩与细节）。
+- [加载模型补丁（ModelPatchLoader）](/nodes/01/ModelPatchLoader.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [加载光流模型（OpticalFlowLoader）](/nodes/01/OpticalFlowLoader.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [PhotoMaker加载器（PhotoMakerLoader）](/nodes/01/PhotoMakerLoader.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [四重CLIP加载器（QuadrupleCLIPLoader）](/nodes/01/QuadrupleCLIPLoader.md): 为提示词编码准备文本塔，单独加载时输出 CLIP 给 CLIPTextEncode 使用。
+- [加载风格模型（StyleModelLoader）](/nodes/01/StyleModelLoader.md): 加载 T2I-Adapter 等风格权重。
+- [三重CLIP加载器（TripleCLIPLoader）](/nodes/01/TripleCLIPLoader.md): 为提示词编码准备文本塔，单独加载时输出 CLIP 给 CLIPTextEncode 使用。
+- [unCLIPCheckpoint加载器（unCLIPCheckpointLoader）](/nodes/01/unCLIPCheckpointLoader.md): 模型链的起点：把磁盘权重读进显存，向下游供应 MODEL（可同时供应 CLIP、VAE）。
+- [UNet加载器（UNETLoader）](/nodes/01/UNETLoader.md): 模型链的起点：把磁盘权重读进显存，向下游供应 MODEL（可同时供应 CLIP、VAE）。
+- [加载放大模型（UpscaleModelLoader）](/nodes/01/UpscaleModelLoader.md): 加载 ESRGAN 等超分权重。
+- [加载VAE（VAELoader）](/nodes/01/VAELoader.md): 单独加载 VAE 权重，供编码/解码节点使用（换 VAE 可改善色彩与细节）。
+- [保存Checkpoint（CheckpointSave）](/nodes/01/CheckpointSave.md): 工作流终点：把结果写盘并回传前端预览。
+- [CLIP相加（CLIPMergeAdd）](/nodes/01/CLIPMergeAdd.md): 修改文本塔行为（层数、权重、钩子），串在 CLIP → CLIPTextEncode 之间。
+- [ClipMergeSimple（CLIPMergeSimple）](/nodes/01/CLIPMergeSimple.md): 修改文本塔行为（层数、权重、钩子），串在 CLIP → CLIPTextEncode 之间。
+- [CLIP相减（CLIPMergeSubtract）](/nodes/01/CLIPMergeSubtract.md): 修改文本塔行为（层数、权重、钩子），串在 CLIP → CLIPTextEncode 之间。
+- [ClipSave（CLIPSave）](/nodes/01/CLIPSave.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存Checkpoint（仅图像）（ImageOnlyCheckpointSave）](/nodes/01/ImageOnlyCheckpointSave.md): 工作流终点：把结果写盘并回传前端预览。
+- [模型相加（ModelMergeAdd）](/nodes/01/ModelMergeAdd.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型融合（分块）（ModelMergeBlocks）](/nodes/01/ModelMergeBlocks.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型融合（简易）（ModelMergeSimple）](/nodes/01/ModelMergeSimple.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型相减（ModelMergeSubtract）](/nodes/01/ModelMergeSubtract.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [保存模型（ModelSave）](/nodes/01/ModelSave.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存 LoRA（SaveLoRA）](/nodes/01/SaveLoRA.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存VAE（VAESave）](/nodes/01/VAESave.md): 工作流终点：把结果写盘并回传前端预览。
+- [模型融合（Auraflow ）（ModelMergeAuraflow）](/nodes/01/ModelMergeAuraflow.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型融合（Cosmos14B）（ModelMergeCosmos14B）](/nodes/01/ModelMergeCosmos14B.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型融合（COsmos7B）（ModelMergeCosmos7B）](/nodes/01/ModelMergeCosmos7B.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型融合（CosmosPredict2_14B）（ModelMergeCosmosPredict2_14B）](/nodes/01/ModelMergeCosmosPredict2_14B.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型融合（CosmosPredict2_2B）（ModelMergeCosmosPredict2_2B）](/nodes/01/ModelMergeCosmosPredict2_2B.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型融合（Flux1）（ModelMergeFlux1）](/nodes/01/ModelMergeFlux1.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [ModelMergeKrea2（ModelMergeKrea2）](/nodes/01/ModelMergeKrea2.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型融合（LTXV）（ModelMergeLTXV）](/nodes/01/ModelMergeLTXV.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型融合（Mochi预览）（ModelMergeMochiPreview）](/nodes/01/ModelMergeMochiPreview.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型融合Qwen图像（ModelMergeQwenImage）](/nodes/01/ModelMergeQwenImage.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型融合（SD1）（ModelMergeSD1）](/nodes/01/ModelMergeSD1.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型合并 SD2（ModelMergeSD2）](/nodes/01/ModelMergeSD2.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型融合（SD35_大）（ModelMergeSD35_Large）](/nodes/01/ModelMergeSD35_Large.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型融合（SD3_2B）（ModelMergeSD3_2B）](/nodes/01/ModelMergeSD3_2B.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型融合（SDXL）（ModelMergeSDXL）](/nodes/01/ModelMergeSDXL.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型融合（WAN2.1）（ModelMergeWAN2_1）](/nodes/01/ModelMergeWAN2_1.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型稀疏注意力（BlockSparseAttention）](/nodes/01/BlockSparseAttention.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [上下文窗口（手动）（ContextWindowsManual）](/nodes/01/ContextWindowsManual.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [LTXV上下文窗口（LTXVContextWindows）](/nodes/01/LTXVContextWindows.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型注意力后端（ModelAttentionBackend）](/nodes/01/ModelAttentionBackend.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型噪声尺度（ModelNoiseScale）](/nodes/01/ModelNoiseScale.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [采样算法（AuraFlow）（ModelSamplingAuraFlow）](/nodes/01/ModelSamplingAuraFlow.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [采样算法（连续EDM）（ModelSamplingContinuousEDM）](/nodes/01/ModelSamplingContinuousEDM.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [采样算法（连续V）（ModelSamplingContinuousV）](/nodes/01/ModelSamplingContinuousV.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [采样算法（离散）（ModelSamplingDiscrete）](/nodes/01/ModelSamplingDiscrete.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [RenormCFG（RenormCFG）](/nodes/01/RenormCFG.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [缩放CFG（RescaleCFG）](/nodes/01/RescaleCFG.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [缩放ROPE（ScaleROPE）](/nodes/01/ScaleROPE.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [WAN上下文窗口（手动）（WanContextWindowsManual）](/nodes/01/WanContextWindowsManual.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [ZImageFunControlnet（ZImageFunControlnet）](/nodes/01/ZImageFunControlnet.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [应用 Anima LLLite（AnimaLLLiteApply）](/nodes/01/AnimaLLLiteApply.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [ChromaRadiance选项（ChromaRadianceOptions）](/nodes/01/ChromaRadianceOptions.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [采样算法（Flux）（ModelSamplingFlux）](/nodes/01/ModelSamplingFlux.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [USO风格参考（USOStyleReference）](/nodes/01/USOStyleReference.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [HiDream-O1 补丁缝隙平滑（HiDreamO1PatchSeamSmoothing）](/nodes/01/HiDreamO1PatchSeamSmoothing.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [采样算法（LTXV）（ModelSamplingLTXV）](/nodes/01/ModelSamplingLTXV.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [应用 MiniMax H3 Fun ControlNet（MiniMaxH3FunControlNetApply）](/nodes/01/MiniMaxH3FunControlNetApply.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [MiniMax H3 Sigma Shift（MiniMaxH3SigmaShift）](/nodes/01/MiniMaxH3SigmaShift.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [QwenImageDiffsynthControlnet（QwenImageDiffsynthControlnet）](/nodes/01/QwenImageDiffsynthControlnet.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [SenseNova 采样选项（SenseNovaSamplingOptions）](/nodes/01/SenseNovaSamplingOptions.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [采样算法（Stable Cascade）（ModelSamplingStableCascade）](/nodes/01/ModelSamplingStableCascade.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [采样算法（SD3）（ModelSamplingSD3）](/nodes/01/ModelSamplingSD3.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [SUPIRApply（SUPIRApply）](/nodes/01/SUPIRApply.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [Epsilon缩放（Epsilon Scaling）](/nodes/01/Epsilon Scaling.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [FreeU（FreeU）](/nodes/01/FreeU.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [FreeU_V2（FreeU_V2）](/nodes/01/FreeU_V2.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [超分块HyperTile（HyperTile）](/nodes/01/HyperTile.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [收缩模型UNET（Kohya Deep Shrink）（PatchModelAddDownscale）](/nodes/01/PatchModelAddDownscale.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [PAG注意力引导（PerturbedAttentionGuidance）](/nodes/01/PerturbedAttentionGuidance.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [TSR - 时序分数重缩放（TemporalScoreRescaling）](/nodes/01/TemporalScoreRescaling.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [Tome合并模型Token（TomePatchModel）](/nodes/01/TomePatchModel.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [应用 Wan Uni3C ControlNet（WanUni3CControlnetApply）](/nodes/01/WanUni3CControlnetApply.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [加载训练数据集（LoadTrainingDataset）](/nodes/01/LoadTrainingDataset.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [绘制损失图（LossGraphNode）](/nodes/01/LossGraphNode.md): 工作流终点：把结果写盘并回传前端预览。
+- [制作训练数据集（MakeTrainingDataset）](/nodes/01/MakeTrainingDataset.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [分辨率 Bucket（ResolutionBucket）](/nodes/01/ResolutionBucket.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [保存训练数据集（SaveTrainingDataset）](/nodes/01/SaveTrainingDataset.md): 工作流终点：把结果写盘并回传前端预览。
+- [训练 LoRA（TrainLoraNode）](/nodes/01/TrainLoraNode.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [K采样器（KSampler）](/nodes/02/KSampler.md): 核心去噪环节：模型 + 正负条件 + 潜空间，输出新的 LATENT。
+- [K采样器（高级）（KSamplerAdvanced）](/nodes/02/KSamplerAdvanced.md): 核心去噪环节：模型 + 正负条件 + 潜空间，输出新的 LATENT。
+- [自适应投影引导（APG）](/nodes/02/APG.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [自定义采样器（SamplerCustom）](/nodes/02/SamplerCustom.md): 核心去噪环节：模型 + 正负条件 + 潜空间，输出新的 LATENT。
+- [自定义采样器（高级）（SamplerCustomAdvanced）](/nodes/02/SamplerCustomAdvanced.md): 核心去噪环节：模型 + 正负条件 + 潜空间，输出新的 LATENT。
+- [基本引导器（BasicGuider）](/nodes/02/BasicGuider.md): 把模型与正负条件封成一个 GUIDER，负责在每一步施加 CFG 或特殊引导策略。
+- [CFG引导器（CFGGuider）](/nodes/02/CFGGuider.md): 把模型与正负条件封成一个 GUIDER，负责在每一步施加 CFG 或特殊引导策略。
+- [CFG 覆盖（CFGOverride）](/nodes/02/CFGOverride.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [双CFG引导器（DualCFGGuider）](/nodes/02/DualCFGGuider.md): 把模型与正负条件封成一个 GUIDER，负责在每一步施加 CFG 或特殊引导策略。
+- [双模型 CFG 指导器（DualModelGuider）](/nodes/02/DualModelGuider.md): 把模型与正负条件封成一个 GUIDER，负责在每一步施加 CFG 或特殊引导策略。
+- [LTXV 双CFG引导器（LTXVDualCFGGuider）](/nodes/02/LTXVDualCFGGuider.md): 把模型与正负条件封成一个 GUIDER，负责在每一步施加 CFG 或特殊引导策略。
+- [视频线性CFG引导（VideoLinearCFGGuidance）](/nodes/02/VideoLinearCFGGuidance.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [视频三角形CFG引导（VideoTriangleCFGGuidance）](/nodes/02/VideoTriangleCFGGuidance.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [添加噪波（AddNoise）](/nodes/02/AddNoise.md): 核心去噪环节：模型 + 正负条件 + 潜空间，输出新的 LATENT。
+- [禁用噪波（DisableNoise）](/nodes/02/DisableNoise.md): 为自定义采样提供初始噪声（随机、零噪声或指定种子）。
+- [随机噪波（RandomNoise）](/nodes/02/RandomNoise.md): 为自定义采样提供初始噪声（随机、零噪声或指定种子）。
+- [K采样器选择（KSamplerSelect）](/nodes/02/KSamplerSelect.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [采样器 AR 视频（SamplerARVideo）](/nodes/02/SamplerARVideo.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [DPMAdaptative采样器（SamplerDPMAdaptative）](/nodes/02/SamplerDPMAdaptative.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [DPMPP_2M_SDE采样器（SamplerDPMPP_2M_SDE）](/nodes/02/SamplerDPMPP_2M_SDE.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [DPMPP_2S_Ancestral采样器（SamplerDPMPP_2S_Ancestral）](/nodes/02/SamplerDPMPP_2S_Ancestral.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [DPMPP_3M_SDE采样器（SamplerDPMPP_3M_SDE）](/nodes/02/SamplerDPMPP_3M_SDE.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [DPMPP_SDE采样器（SamplerDPMPP_SDE）](/nodes/02/SamplerDPMPP_SDE.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [ER_SDE采样器（SamplerER_SDE）](/nodes/02/SamplerER_SDE.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [EulerAncestral采样器（SamplerEulerAncestral）](/nodes/02/SamplerEulerAncestral.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [EulerAncestralCFG++采样器（SamplerEulerAncestralCFGPP）](/nodes/02/SamplerEulerAncestralCFGPP.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [SamplerLCM（SamplerLCM）](/nodes/02/SamplerLCM.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [LCM缩放采样器（SamplerLCMUpscale）](/nodes/02/SamplerLCMUpscale.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [LMS采样器（SamplerLMS）](/nodes/02/SamplerLMS.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [SASolver采样器（SamplerSASolver）](/nodes/02/SamplerSASolver.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [SEEDS2采样器（SamplerSEEDS2）](/nodes/02/SamplerSEEDS2.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [VOIDSampler（VOIDSampler）](/nodes/02/VOIDSampler.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [AlignYourSteps调度器（AlignYourStepsScheduler）](/nodes/02/AlignYourStepsScheduler.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [基本调度器（BasicScheduler）](/nodes/02/BasicScheduler.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [Beta采样调度器（BetaSamplingScheduler）](/nodes/02/BetaSamplingScheduler.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [Exponential调度器（ExponentialScheduler）](/nodes/02/ExponentialScheduler.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [Flux2调度器（Flux2Scheduler）](/nodes/02/Flux2Scheduler.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [GITS调度器（GITSScheduler）](/nodes/02/GITSScheduler.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [Ideogram 4 调度器（Ideogram4Scheduler）](/nodes/02/Ideogram4Scheduler.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [Karras调度器（KarrasScheduler）](/nodes/02/KarrasScheduler.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [Laplace调度器（LaplaceScheduler）](/nodes/02/LaplaceScheduler.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [LTXV调度器（LTXVScheduler）](/nodes/02/LTXVScheduler.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [OptimalSteps调度器（OptimalStepsScheduler）](/nodes/02/OptimalStepsScheduler.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [Polyexponential调度器（PolyexponentialScheduler）](/nodes/02/PolyexponentialScheduler.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [SDTurbo调度器（SDTurboScheduler）](/nodes/02/SDTurboScheduler.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [VPS调度器（VPScheduler）](/nodes/02/VPScheduler.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [插值扩展Sigmas（ExtendIntermediateSigmas）](/nodes/02/ExtendIntermediateSigmas.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [翻转Sigma（FlipSigmas）](/nodes/02/FlipSigmas.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [自定义Sigmas（ManualSigmas）](/nodes/02/ManualSigmas.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [采样比到Sigma（SamplingPercentToSigma）](/nodes/02/SamplingPercentToSigma.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [设置第一个Sigma（SetFirstSigma）](/nodes/02/SetFirstSigma.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [分离Sigma（SplitSigmas）](/nodes/02/SplitSigmas.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [分离Sigma降噪（SplitSigmasDenoise）](/nodes/02/SplitSigmasDenoise.md): 生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。
+- [音频编码器编码（AudioEncoderEncode）](/nodes/03/AudioEncoderEncode.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [ClipSetLastLayer（CLIPSetLastLayer）](/nodes/03/CLIPSetLastLayer.md): 修改文本塔行为（层数、权重、钩子），串在 CLIP → CLIPTextEncode 之间。
+- [ClipTextEncode（CLIPTextEncode）](/nodes/03/CLIPTextEncode.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [CLIP文本编码(ControlNet)（CLIPTextEncodeControlnet）](/nodes/03/CLIPTextEncodeControlnet.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [CLIP视觉编码（CLIPVisionEncode）](/nodes/03/CLIPVisionEncode.md): 把参考图编码成视觉嵌入，作为图像提示条件。
+- [内补模型条件（InpaintModelConditioning）](/nodes/03/InpaintModelConditioning.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [规格化视频Latent（NormalizeVideoLatentStart）](/nodes/03/NormalizeVideoLatentStart.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [PiD 条件处理（PiDConditioning）](/nodes/03/PiDConditioning.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [参考Latent（ReferenceLatent）](/nodes/03/ReferenceLatent.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [多参考潜空间（ReferenceMultiLatent）](/nodes/03/ReferenceMultiLatent.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [ReferenceTimbreAudio（ReferenceTimbreAudio）](/nodes/03/ReferenceTimbreAudio.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [保存条件（SaveConditioning）](/nodes/03/SaveConditioning.md): 工作流终点：把结果写盘并回传前端预览。
+- [应用 SeedVR2 条件（SeedVR2Conditioning）](/nodes/03/SeedVR2Conditioning.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [应用风格模型（StyleModelApply）](/nodes/03/StyleModelApply.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [T5Tokenizer设置（T5TokenizerOptions）](/nodes/03/T5TokenizerOptions.md): 修改文本塔行为（层数、权重、钩子），串在 CLIP → CLIPTextEncode 之间。
+- [unCLIP条件（unCLIPConditioning）](/nodes/03/unCLIPConditioning.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [文本音频编码（AceStep）（TextEncodeAceStepAudio）](/nodes/03/TextEncodeAceStepAudio.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [TextEncodeAceStepAudio1.5（TextEncodeAceStepAudio1.5）](/nodes/03/TextEncodeAceStepAudio1.5.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [ARVideoI2V（ARVideoI2V）](/nodes/03/ARVideoI2V.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [BerniniConditioning（BerniniConditioning）](/nodes/03/BerniniConditioning.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [TextEncodeBooguEdit（TextEncodeBooguEdit）](/nodes/03/TextEncodeBooguEdit.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [应用ControlNet（旧版）（ControlNetApply）](/nodes/03/ControlNetApply.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [应用ControlNet（旧版高级）（ControlNetApplyAdvanced）](/nodes/03/ControlNetApplyAdvanced.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [应用ControlNet（ControlNetApplySD3）](/nodes/03/ControlNetApplySD3.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [应用ControlNet（阿里妈妈局部重绘）（ControlNetInpaintingAliMamaApply）](/nodes/03/ControlNetInpaintingAliMamaApply.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [设置UnionControlNet类型（SetUnionControlNetType）](/nodes/03/SetUnionControlNetType.md): 加载 ControlNet 权重，输出给条件应用节点。
+- [图像到视频Latent（Cosmos）（CosmosImageToVideoLatent）](/nodes/03/CosmosImageToVideoLatent.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [图像到视频Latent（CosmosPredict2）（CosmosPredict2ImageToVideoLatent）](/nodes/03/CosmosPredict2ImageToVideoLatent.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [ClipTextEncodeFlux（CLIPTextEncodeFlux）](/nodes/03/CLIPTextEncodeFlux.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [Flux 布局提示词（Flux3LayoutPrompt）](/nodes/03/Flux3LayoutPrompt.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [Flux禁用指导（FluxDisableGuidance）](/nodes/03/FluxDisableGuidance.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [Flux引导（FluxGuidance）](/nodes/03/FluxGuidance.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [图像缩放为FluxKontext（FluxKontextImageScale）](/nodes/03/FluxKontextImageScale.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [FluxKontext多参考潜在方法（FluxKontextMultiReferenceLatentMethod）](/nodes/03/FluxKontextMultiReferenceLatentMethod.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [GLIGEN文本框应用（GLIGENTextBoxApply）](/nodes/03/GLIGENTextBoxApply.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [CLIP文本编码（HiDream）（CLIPTextEncodeHiDream）](/nodes/03/CLIPTextEncodeHiDream.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [HiDream-O1 参考图像（HiDreamO1ReferenceImages）](/nodes/03/HiDreamO1ReferenceImages.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [Hunyuan3Dv2条件（Hunyuan3Dv2Conditioning）](/nodes/03/Hunyuan3Dv2Conditioning.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [Hunyuan3Dv2条件多视角（Hunyuan3Dv2ConditioningMultiView）](/nodes/03/Hunyuan3Dv2ConditioningMultiView.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [ClipTextEncodeHunyuanDit（CLIPTextEncodeHunyuanDiT）](/nodes/03/CLIPTextEncodeHunyuanDiT.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [图像到视频（Hunyuan）（HunyuanImageToVideo）](/nodes/03/HunyuanImageToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [HunyuanRefinerLatent（HunyuanRefinerLatent）](/nodes/03/HunyuanRefinerLatent.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [图像到视频（Hunyuan Video 15 ）（HunyuanVideo15ImageToVideo）](/nodes/03/HunyuanVideo15ImageToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [Hunyuan Video 15超分辨率（HunyuanVideo15SuperResolution）](/nodes/03/HunyuanVideo15SuperResolution.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [文本编码（Hunyuan视频_图像到视频）（TextEncodeHunyuanVideo_ImageToVideo）](/nodes/03/TextEncodeHunyuanVideo_ImageToVideo.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [InstructPixToPix条件（InstructPixToPixConditioning）](/nodes/03/InstructPixToPixConditioning.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [TextEncodeJoyImageEdit（TextEncodeJoyImageEdit）](/nodes/03/TextEncodeJoyImageEdit.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [CLIP文本编码（Kandinsky5）（CLIPTextEncodeKandinsky5）](/nodes/03/CLIPTextEncodeKandinsky5.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [图像到视频（Kandinsky5）（Kandinsky5ImageToVideo）](/nodes/03/Kandinsky5ImageToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [Lotus条件（LotusConditioning）](/nodes/03/LotusConditioning.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [获取 IC-LoRA 参数（GetICLoRAParameters）](/nodes/03/GetICLoRAParameters.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [LTXV 添加生成的关键帧（LTXVAddGeneratedKeyframes）](/nodes/03/LTXVAddGeneratedKeyframes.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [LTXV添加指导（LTXVAddGuide）](/nodes/03/LTXVAddGuide.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [LTXV 添加潜空间引导（LTXVAddLatentGuide）](/nodes/03/LTXVAddLatentGuide.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [LTXV条件（LTXVConditioning）](/nodes/03/LTXVConditioning.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [LTXV裁剪指导（LTXVCropGuides）](/nodes/03/LTXVCropGuides.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [LTXV 时长预测器（LTXVDurationPredictor）](/nodes/03/LTXVDurationPredictor.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [LTXV 将生成的关键帧转为引导（LTXVGeneratedKeyframesToGuides）](/nodes/03/LTXVGeneratedKeyframesToGuides.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [图像到视频（LTXV）（LTXVImgToVideo）](/nodes/03/LTXVImgToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [LTXV图像转视频（原地）（LTXVImgToVideoInplace）](/nodes/03/LTXVImgToVideoInplace.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [LTXV 参考音频（ID-LoRA）（LTXVReferenceAudio）](/nodes/03/LTXVReferenceAudio.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [LTXV 分离生成的关键帧（LTXVSeparateGeneratedKeyframes）](/nodes/03/LTXVSeparateGeneratedKeyframes.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [CLIP文本编码（Lumina2）（CLIPTextEncodeLumina2）](/nodes/03/CLIPTextEncodeLumina2.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [TextEncodeMageFlowEdit（TextEncodeMageFlowEdit）](/nodes/03/TextEncodeMageFlowEdit.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [Text Encode Ming Image Edit（TextEncodeMingImageEdit）](/nodes/03/TextEncodeMingImageEdit.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [为 MiniMax H3 添加引导（MiniMaxH3AddGuide）](/nodes/03/MiniMaxH3AddGuide.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [MiniMax H3 图像转视频（MiniMaxH3ImageToVideo）](/nodes/03/MiniMaxH3ImageToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [MiniMax H3 参考转视频（MiniMaxH3ReferenceToVideo）](/nodes/03/MiniMaxH3ReferenceToVideo.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [MiniMax Music3 文本编码（MiniMaxMusic3TextEncode）](/nodes/03/MiniMaxMusic3TextEncode.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [MOSS 布局提示词（MOSSImageLayoutPrompt）](/nodes/03/MOSSImageLayoutPrompt.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [PhotoMaker编码（PhotoMakerEncode）](/nodes/03/PhotoMakerEncode.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [CLIP文本编码（PixArtAlpha）（CLIPTextEncodePixArtAlpha）](/nodes/03/CLIPTextEncodePixArtAlpha.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [QwenImage21Cache（QwenImage21Cache）](/nodes/03/QwenImage21Cache.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [TextEncodeQwenImage21（TextEncodeQwenImage21）](/nodes/03/TextEncodeQwenImage21.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [文本编码（QwenImageEdit）（TextEncodeQwenImageEdit）](/nodes/03/TextEncodeQwenImageEdit.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [文本编码（QwenImageEditPlus）（TextEncodeQwenImageEditPlus）](/nodes/03/TextEncodeQwenImageEditPlus.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [StableAudio条件（ConditioningStableAudio）](/nodes/03/ConditioningStableAudio.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [Stable Cascade_B阶段_条件（StableCascade_StageB_Conditioning）](/nodes/03/StableCascade_StageB_Conditioning.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [CLIP文本编码（SD3）（CLIPTextEncodeSD3）](/nodes/03/CLIPTextEncodeSD3.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [CLIP文本编码（SDXL）（CLIPTextEncodeSDXL）](/nodes/03/CLIPTextEncodeSDXL.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [CLIP文本编码（SDXLRefiner）（CLIPTextEncodeSDXLRefiner）](/nodes/03/CLIPTextEncodeSDXLRefiner.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [SD_4X放大条件（SD_4XUpscale_Conditioning）](/nodes/03/SD_4XUpscale_Conditioning.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [SVD_img2vid条件（SVD_img2vid_Conditioning）](/nodes/03/SVD_img2vid_Conditioning.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [SV3D条件（SV3D_Conditioning）](/nodes/03/SV3D_Conditioning.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [StableZero123条件（StableZero123_Conditioning）](/nodes/03/StableZero123_Conditioning.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [StableZero123条件_批处理（StableZero123_Conditioning_Batched）](/nodes/03/StableZero123_Conditioning_Batched.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [条件平均（ConditioningAverage）](/nodes/03/ConditioningAverage.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [条件合并（ConditioningCombine）](/nodes/03/ConditioningCombine.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [条件连接（ConditioningConcat）](/nodes/03/ConditioningConcat.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [ConditioningMultiply（ConditioningMultiply）](/nodes/03/ConditioningMultiply.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [条件采样区域（ConditioningSetArea）](/nodes/03/ConditioningSetArea.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [条件采样区域（系数）（ConditioningSetAreaPercentage）](/nodes/03/ConditioningSetAreaPercentage.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [调节设置区域百分比视频（ConditioningSetAreaPercentageVideo）](/nodes/03/ConditioningSetAreaPercentageVideo.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [条件采样区域强度（ConditioningSetAreaStrength）](/nodes/03/ConditioningSetAreaStrength.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [条件遮罩（ConditioningSetMask）](/nodes/03/ConditioningSetMask.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [设置条件时间（ConditioningSetTimestepRange）](/nodes/03/ConditioningSetTimestepRange.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [条件零化（ConditioningZeroOut）](/nodes/03/ConditioningZeroOut.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [Pixal3DConditioning（Pixal3DConditioning）](/nodes/03/Pixal3DConditioning.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [Pixal3D 多视角条件控制（Pixal3DMultiViewConditioning）](/nodes/03/Pixal3DMultiViewConditioning.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [Trellis2Conditioning（Trellis2Conditioning）](/nodes/03/Trellis2Conditioning.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [Trellis2ShapeStage（Trellis2ShapeStage）](/nodes/03/Trellis2ShapeStage.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [Trellis2TextureStage（Trellis2TextureStage）](/nodes/03/Trellis2TextureStage.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [Trellis2 上采样阶段（Trellis2UpsampleStage）](/nodes/03/Trellis2UpsampleStage.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [TripoSplat 条件编码（TripoSplatConditioning）](/nodes/03/TripoSplatConditioning.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [TripoSplat 预处理图像（TripoSplatPreprocessImage）](/nodes/03/TripoSplatPreprocessImage.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [VOIDInpaintConditioning（VOIDInpaintConditioning）](/nodes/03/VOIDInpaintConditioning.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [Wan22图像转视频潜变量（Wan22ImageToVideoLatent）](/nodes/03/Wan22ImageToVideoLatent.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [Wan首尾帧视频（WanFirstLastFrameToVideo）](/nodes/03/WanFirstLastFrameToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [图像到视频（Wan）（WanImageToVideo）](/nodes/03/WanImageToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [WanAnimate2Cache（WanAnimate2Cache）](/nodes/03/WanAnimate2Cache.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [WanAnimate2ToVideo（WanAnimate2ToVideo）](/nodes/03/WanAnimate2ToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [Wan动画转视频（WanAnimateToVideo）](/nodes/03/WanAnimateToVideo.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [Wan相机嵌入（WanCameraEmbedding）](/nodes/03/WanCameraEmbedding.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [万相机图像转视频（WanCameraImageToVideo）](/nodes/03/WanCameraImageToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [WanDancerEncodeAudio（WanDancerEncodeAudio）](/nodes/03/WanDancerEncodeAudio.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [WanDancerVideo（WanDancerVideo）](/nodes/03/WanDancerVideo.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [Wan22FunControl视频（Wan22FunControlToVideo）](/nodes/03/Wan22FunControlToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [WanFunControl视频（WanFunControlToVideo）](/nodes/03/WanFunControlToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [WanFunInpaint视频（WanFunInpaintToVideo）](/nodes/03/WanFunInpaintToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [万虎魔图像转视频（WanHuMoImageToVideo）](/nodes/03/WanHuMoImageToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [WanInfiniteTalkToVideo（WanInfiniteTalkToVideo）](/nodes/03/WanInfiniteTalkToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [生成轨道（GenerateTracks）](/nodes/03/GenerateTracks.md): 视频中目标的运动轨迹数据。
+- [WanMove合并轨道（WanMoveConcatTrack）](/nodes/03/WanMoveConcatTrack.md): 视频中目标的运动轨迹数据。
+- [WanMove坐标到轨道（WanMoveTracksFromCoords）](/nodes/03/WanMoveTracksFromCoords.md): 视频中目标的运动轨迹数据。
+- [WanMove轨道到视频（WanMoveTrackToVideo）](/nodes/03/WanMoveTrackToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [WanMove预览轨道（WanMoveVisualizeTracks）](/nodes/03/WanMoveVisualizeTracks.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [WanTrack视频（WanTrackToVideo）](/nodes/03/WanTrackToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [WanPhantom主体转视频（WanPhantomSubjectToVideo）](/nodes/03/WanPhantomSubjectToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [创建 SCAIL-2 彩色掩码（SCAIL2ColoredMask）](/nodes/03/SCAIL2ColoredMask.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [WanSCAILToVideo（WanSCAILToVideo）](/nodes/03/WanSCAILToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [图像到视频（WanSound）（WanSoundImageToVideo）](/nodes/03/WanSoundImageToVideo.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [图像到视频扩展（WanSound）（WanSoundImageToVideoExtend）](/nodes/03/WanSoundImageToVideoExtend.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [WanVace视频（WanVaceToVideo）](/nodes/03/WanVaceToVideo.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [SheetSage2 音频转 ABC（SheetSage2AudioToABC）](/nodes/03/SheetSage2AudioToABC.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [YuE2 生成 ABC（YuE2GenerateABC）](/nodes/03/YuE2GenerateABC.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [YuE2 生成音乐（YuE2GenerateMusic）](/nodes/03/YuE2GenerateMusic.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [TextEncodeZImageOmni（TextEncodeZImageOmni）](/nodes/03/TextEncodeZImageOmni.md): 把文本/图像/音频转成 CONDITIONING，是采样器的正负条件来源。
+- [获取潜空间尺寸（GetLatentSize）](/nodes/04/GetLatentSize.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [空Latent音频（EmptyLatentAudio）](/nodes/04/EmptyLatentAudio.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [空Latent图像（EmptyLatentImage）](/nodes/04/EmptyLatentImage.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [获取音频潜空间尺寸（GetAudioLatentSize）](/nodes/04/GetAudioLatentSize.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [合成Latent（LatentComposite）](/nodes/04/LatentComposite.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [合成Latent遮罩（LatentCompositeMasked）](/nodes/04/LatentCompositeMasked.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [缩放Latent（LatentUpscale）](/nodes/04/LatentUpscale.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [缩放Latent（比例）（LatentUpscaleBy）](/nodes/04/LatentUpscaleBy.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [加载Latent（LoadLatent）](/nodes/04/LoadLatent.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [保存Latent（SaveLatent）](/nodes/04/SaveLatent.md): 工作流终点：把结果写盘并回传前端预览。
+- [设置Latent噪波遮罩（SetLatentNoiseMask）](/nodes/04/SetLatentNoiseMask.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [修剪视频Latent（TrimVideoLatent）](/nodes/04/TrimVideoLatent.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [VAE解码（VAEDecode）](/nodes/04/VAEDecode.md): 把采样结果还原成可视图像，链路必经的一步。
+- [VAE解码（音频）（VAEDecodeAudio）](/nodes/04/VAEDecodeAudio.md): 处理 AUDIO 波形与音频潜空间，用于配音、音乐生成与音视频合成。
+- [VAE解码音频（分块）（VAEDecodeAudioTiled）](/nodes/04/VAEDecodeAudioTiled.md): 处理 AUDIO 波形与音频潜空间，用于配音、音乐生成与音视频合成。
+- [VAE解码（分块）（VAEDecodeTiled）](/nodes/04/VAEDecodeTiled.md): 把采样结果还原成可视图像，链路必经的一步。
+- [VAE编码（VAEEncode）](/nodes/04/VAEEncode.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [VAE编码（音频）（VAEEncodeAudio）](/nodes/04/VAEEncodeAudio.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [VAE编码（局部重绘）（VAEEncodeForInpaint）](/nodes/04/VAEEncodeForInpaint.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [VAE编码（分块）（VAEEncodeTiled）](/nodes/04/VAEEncodeTiled.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [EmptyAceStep1.5LatentAudio（EmptyAceStep1.5LatentAudio）](/nodes/04/EmptyAceStep1.5LatentAudio.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [空Latent音频（AceStep）（EmptyAceStepLatentAudio）](/nodes/04/EmptyAceStepLatentAudio.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [Latent相加（LatentAdd）](/nodes/04/LatentAdd.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [Latent批处理随机种行为（LatentBatchSeedBehavior）](/nodes/04/LatentBatchSeedBehavior.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [潜在空间拼接（LatentConcat）](/nodes/04/LatentConcat.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [潜在空间切割（LatentCut）](/nodes/04/LatentCut.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [Latent切割（LatentCutToBatch）](/nodes/04/LatentCutToBatch.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [Latent插值（LatentInterpolate）](/nodes/04/LatentInterpolate.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [Latent相乘（LatentMultiply）](/nodes/04/LatentMultiply.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [Latent相减（LatentSubtract）](/nodes/04/LatentSubtract.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [Latent应用操作（LatentApplyOperation）](/nodes/04/LatentApplyOperation.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [Latent应用操作CFG（LatentApplyOperationCFG）](/nodes/04/LatentApplyOperationCFG.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [Latent Operation Blend（LatentOperationBlend）](/nodes/04/LatentOperationBlend.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [Latent操作锐化（LatentOperationSharpen）](/nodes/04/LatentOperationSharpen.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [Latent操作色调映射Reinhard（LatentOperationTonemapReinhard）](/nodes/04/LatentOperationTonemapReinhard.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [EmptyARVideoLatent（EmptyARVideoLatent）](/nodes/04/EmptyARVideoLatent.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [批量latent（BatchLatentsNode）](/nodes/04/BatchLatentsNode.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [组合Latent批次（LatentBatch）](/nodes/04/LatentBatch.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [从批次获取Latent（LatentFromBatch）](/nodes/04/LatentFromBatch.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [重设Latent批次（RebatchLatents）](/nodes/04/RebatchLatents.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [复制Latent批次（RepeatLatentBatch）](/nodes/04/RepeatLatentBatch.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [替换视频Latent（ReplaceVideoLatentFrames）](/nodes/04/ReplaceVideoLatentFrames.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [空Latent图像（ChromaRadiance）（EmptyChromaRadianceLatentImage）](/nodes/04/EmptyChromaRadianceLatentImage.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [空Latent视频（Cosmos）（EmptyCosmosLatentVideo）](/nodes/04/EmptyCosmosLatentVideo.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [空Latent图像（Flux2）（EmptyFlux2LatentImage）](/nodes/04/EmptyFlux2LatentImage.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [空 HiDream-O1 潜空间图像（EmptyHiDreamO1LatentImage）](/nodes/04/EmptyHiDreamO1LatentImage.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [空Latent图像（Hunyuan3Dv2）（EmptyLatentHunyuan3Dv2）](/nodes/04/EmptyLatentHunyuan3Dv2.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [VAE解码（Hunyuan3D）（VAEDecodeHunyuan3D）](/nodes/04/VAEDecodeHunyuan3D.md): 3D 体素数据，介于潜空间与网格之间的中间表示。
+- [空Latent图像（Hunyuan）（EmptyHunyuanImageLatent）](/nodes/04/EmptyHunyuanImageLatent.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [空Latent视频（Hunyuan）（EmptyHunyuanLatentVideo）](/nodes/04/EmptyHunyuanLatentVideo.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [空Latent视频（Hunyuan1.5）（EmptyHunyuanVideo15Latent）](/nodes/04/EmptyHunyuanVideo15Latent.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [Hunyuan Video 15 Latent 使用模型放大（HunyuanVideo15LatentUpscaleWithModel）](/nodes/04/HunyuanVideo15LatentUpscaleWithModel.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [空Latent视频（LTXV）（EmptyLTXVLatentVideo）](/nodes/04/EmptyLTXVLatentVideo.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [LTXV音频VAE解码（LTXVAudioVAEDecode）](/nodes/04/LTXVAudioVAEDecode.md): 处理 AUDIO 波形与音频潜空间，用于配音、音乐生成与音视频合成。
+- [LTXV音频VAE编码（LTXVAudioVAEEncode）](/nodes/04/LTXVAudioVAEEncode.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [拼接 AV 潜空间（LTXVConcatAVLatent）](/nodes/04/LTXVConcatAVLatent.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [LTXV 空音频潜空间（LTXVEmptyLatentAudio）](/nodes/04/LTXVEmptyLatentAudio.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [LTXV 冻结潜空间（LTXVFreezeLatent）](/nodes/04/LTXVFreezeLatent.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [LTXV潜空间上采样器（LTXVLatentUpsampler）](/nodes/04/LTXVLatentUpsampler.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [分离 AV 潜空间（LTXVSeparateAVLatent）](/nodes/04/LTXVSeparateAVLatent.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [空 MiniMax H3 AV 潜空间（EmptyMiniMaxH3LatentAV）](/nodes/04/EmptyMiniMaxH3LatentAV.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [空 MiniMax Music3 潜空间音频（EmptyMiniMaxMusic3LatentAudio）](/nodes/04/EmptyMiniMaxMusic3LatentAudio.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [空Latent视频（Mochi）（EmptyMochiLatentVideo）](/nodes/04/EmptyMochiLatentVideo.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [空Latent图像（QwenImageLayerd）（EmptyQwenImageLayeredLatentImage）](/nodes/04/EmptyQwenImageLayeredLatentImage.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [分割 SeedVR2 latent（SeedVR2TemporalChunk）](/nodes/04/SeedVR2TemporalChunk.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [合并 SeedVR2 latent（SeedVR2TemporalMerge）](/nodes/04/SeedVR2TemporalMerge.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [空Latent图像（Stable Cascade）（StableCascade_EmptyLatentImage）](/nodes/04/StableCascade_EmptyLatentImage.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [Stable Cascade_C阶段_VAE编码（StableCascade_StageC_VAEEncode）](/nodes/04/StableCascade_StageC_VAEEncode.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [空Latent图像（SD3）（EmptySD3LatentImage）](/nodes/04/EmptySD3LatentImage.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [裁剪Latent（LatentCrop）](/nodes/04/LatentCrop.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [翻转Latent（LatentFlip）](/nodes/04/LatentFlip.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [旋转Latent（LatentRotate）](/nodes/04/LatentRotate.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [EmptyTrellis2LatentStructure（EmptyTrellis2LatentStructure）](/nodes/04/EmptyTrellis2LatentStructure.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [VaeDecodeShapeTrellis（VaeDecodeShapeTrellis）](/nodes/04/VaeDecodeShapeTrellis.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [VaeDecodeStructureTrellis2（VaeDecodeStructureTrellis2）](/nodes/04/VaeDecodeStructureTrellis2.md): 3D 体素数据，介于潜空间与网格之间的中间表示。
+- [VaeDecodeTextureTrellis（VaeDecodeTextureTrellis）](/nodes/04/VaeDecodeTextureTrellis.md): 3D 体素数据，介于潜空间与网格之间的中间表示。
+- [TripoSplat 采样预览（TripoSplatSamplingPreview）](/nodes/04/TripoSplatSamplingPreview.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [TripoSplat 解码（VAEDecodeTripoSplat）](/nodes/04/VAEDecodeTripoSplat.md): 处理 SPLAT 点云，用于实时渲染与 3D 重建。
+- [VOIDWarpedNoise（VOIDWarpedNoise）](/nodes/04/VOIDWarpedNoise.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [VOIDWarpedNoiseSource（VOIDWarpedNoiseSource）](/nodes/04/VOIDWarpedNoiseSource.md): 为自定义采样提供初始噪声（随机、零噪声或指定种子）。
+- [空 YuE2 潜空间音频（EmptyYuE2LatentAudio）](/nodes/04/EmptyYuE2LatentAudio.md): 生成空白或初始 LATENT，作为采样起点（尺寸决定出图分辨率）。
+- [AddLayer（AddLayer）](/nodes/05/AddLayer.md): 把多张图合成带图层的对象，便于非破坏式编辑。
+- [空图像（EmptyImage）](/nodes/05/EmptyImage.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [获取图像尺寸（GetImageSize）](/nodes/05/GetImageSize.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [图像对比（ImageCompare）](/nodes/05/ImageCompare.md): 工作流终点：把结果写盘并回传前端预览。
+- [创建分层图像（ImageCompositor）](/nodes/05/ImageCompositor.md): 工作流终点：把结果写盘并回传前端预览。
+- [LayersFromBoundingBoxes（LayersFromBoundingBoxes）](/nodes/05/LayersFromBoundingBoxes.md): 把多张图合成带图层的对象，便于非破坏式编辑。
+- [加载图像（LoadImage）](/nodes/05/LoadImage.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [加载图像数据集（LoadImageDataSetFromFolder）](/nodes/05/LoadImageDataSetFromFolder.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [加载图像（作为遮罩）（LoadImageMask）](/nodes/05/LoadImageMask.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [加载图像（来自输出）（LoadImageOutput）](/nodes/05/LoadImageOutput.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [加载图像和文本数据集（LoadImageTextDataSetFromFolder）](/nodes/05/LoadImageTextDataSetFromFolder.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [Painter（Painter）](/nodes/05/Painter.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [预览图像（PreviewImage）](/nodes/05/PreviewImage.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存动画（APNG）（SaveAnimatedPNG）](/nodes/05/SaveAnimatedPNG.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存动画（WEBP）（SaveAnimatedWEBP）](/nodes/05/SaveAnimatedWEBP.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存图像（SaveImage）](/nodes/05/SaveImage.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存图像（高级）（SaveImageAdvanced）](/nodes/05/SaveImageAdvanced.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存图像数据集（SaveImageDataSetToFolder）](/nodes/05/SaveImageDataSetToFolder.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存图像文本数据集（SaveImageTextDataSetToFolder）](/nodes/05/SaveImageTextDataSetToFolder.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存SVG（SaveSVGNode）](/nodes/05/SaveSVGNode.md): 工作流终点：把结果写盘并回传前端预览。
+- [网络摄像头捕获（WebcamCapture）](/nodes/05/WebcamCapture.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [调整亮度（AdjustBrightness）](/nodes/05/AdjustBrightness.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [调整对比度（AdjustContrast）](/nodes/05/AdjustContrast.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [移除背景（RemoveBackground）](/nodes/05/RemoveBackground.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [批量图像（BatchImagesNode）](/nodes/05/BatchImagesNode.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [组合图像批次（ImageBatch）](/nodes/05/ImageBatch.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [图像去重（ImageDeduplication）](/nodes/05/ImageDeduplication.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [从批次获取图像（ImageFromBatch）](/nodes/05/ImageFromBatch.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [图像表格（ImageGrid）](/nodes/05/ImageGrid.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [将图块列表合并为图像（ImageMergeTileList）](/nodes/05/ImageMergeTileList.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [融合图像序列（MergeImageLists）](/nodes/05/MergeImageLists.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [重设图像批次（RebatchImages）](/nodes/05/RebatchImages.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [复制图像批次（RepeatImageBatch）](/nodes/05/RepeatImageBatch.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [打乱图像数据集（ShuffleDataset）](/nodes/05/ShuffleDataset.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [打乱图像文本数据集（ShuffleImageTextDataset）](/nodes/05/ShuffleImageTextDataset.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [将图像拆分为图块列表（SplitImageToTileList）](/nodes/05/SplitImageToTileList.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [转换图像色彩空间（ImageColorSpace）](/nodes/05/ImageColorSpace.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [反转图像（ImageInvert）](/nodes/05/ImageInvert.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [图像RGB到YUV（ImageRGBToYUV）](/nodes/05/ImageRGBToYUV.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [SDR 转 HDR 图像（ImageSDRToHDR）](/nodes/05/ImageSDRToHDR.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [图像YUV到RGB（ImageYUVToRGB）](/nodes/05/ImageYUVToRGB.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [规格化图像（NormalizeImages）](/nodes/05/NormalizeImages.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [绘制边界框（DrawBBoxes）](/nodes/05/DrawBBoxes.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [MediaPipe 人脸标记器（MediaPipeFaceLandmarker）](/nodes/05/MediaPipeFaceLandmarker.md): 构造矩形区域描述，用于局部处理、裁剪或检测框绘制。
+- [MediaPipe 人脸蒙版（MediaPipeFaceMask）](/nodes/05/MediaPipeFaceMask.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [MediaPipe 人脸网格可视化（MediaPipeFaceMeshVisualize）](/nodes/05/MediaPipeFaceMeshVisualize.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [RT-DETR 检测（RTDETR_detect）](/nodes/05/RTDETR_detect.md): 构造矩形区域描述，用于局部处理、裁剪或检测框绘制。
+- [SAM3 检测（SAM3_Detect）](/nodes/05/SAM3_Detect.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [SAM3 跟踪预览（SAM3_TrackPreview）](/nodes/05/SAM3_TrackPreview.md): 工作流终点：把结果写盘并回传前端预览。
+- [SAM3 跟踪转 mask（SAM3_TrackToMask）](/nodes/05/SAM3_TrackToMask.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [SAM3 视频跟踪（SAM3_VideoTrack）](/nodes/05/SAM3_VideoTrack.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [将面部表情转换为 SAM3D Body（SAM3DBody_FaceExpression）](/nodes/05/SAM3DBody_FaceExpression.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [加载 SAM3D Body 模型（SAM3DBody_Loader）](/nodes/05/SAM3DBody_Loader.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [运行 SAM3D Body 预测（SAM3DBody_Predict）](/nodes/05/SAM3DBody_Predict.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [渲染 3D 身体姿势（SAM3DBody_Render）](/nodes/05/SAM3DBody_Render.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [平滑处理 SAM3D Body 姿态数据（SAM3DBody_Smooth）](/nodes/05/SAM3DBody_Smooth.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [SDPoseDrawKeypoints（SDPoseDrawKeypoints）](/nodes/05/SDPoseDrawKeypoints.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [SDPoseFaceBBoxes（SDPoseFaceBBoxes）](/nodes/05/SDPoseFaceBBoxes.md): 构造矩形区域描述，用于局部处理、裁剪或检测框绘制。
+- [SDPoseKeypointExtractor（SDPoseKeypointExtractor）](/nodes/05/SDPoseKeypointExtractor.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [Canny边缘检测（Canny）](/nodes/05/Canny.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [ColorTransfer（ColorTransfer）](/nodes/05/ColorTransfer.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [图像添加噪声（ImageAddNoise）](/nodes/05/ImageAddNoise.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [混合图像（ImageBlend）](/nodes/05/ImageBlend.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [模糊图像（ImageBlur）](/nodes/05/ImageBlur.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [量化图像（ImageQuantize）](/nodes/05/ImageQuantize.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [锐化图像（ImageSharpen）](/nodes/05/ImageSharpen.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [图像形态学（Morphology）](/nodes/05/Morphology.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [将DA3几何体转换为网格（DA3GeometryToMesh）](/nodes/05/DA3GeometryToMesh.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [运行 Depth Anything 3（DA3Inference）](/nodes/05/DA3Inference.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [渲染 Depth Anything 3（DA3Render）](/nodes/05/DA3Render.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [Marigold V2 后处理（MarigoldV2PostProcess）](/nodes/05/MarigoldV2PostProcess.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [从 MoGe 几何数据获取视场（MoGeGeometryToFOV）](/nodes/05/MoGeGeometryToFOV.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [MoGe 推理（MoGeInference）](/nodes/05/MoGeInference.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [MoGe 全景推理（MoGePanoramaInference）](/nodes/05/MoGePanoramaInference.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [MoGe 点云映射到网格（MoGePointMapToMesh）](/nodes/05/MoGePointMapToMesh.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [MoGe 渲染（MoGeRender）](/nodes/05/MoGeRender.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [后处理 SeedVR2 输出（SeedVR2PostProcessing）](/nodes/05/SeedVR2PostProcessing.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [预处理 SeedVR2 输入（SeedVR2Preprocess）](/nodes/05/SeedVR2Preprocess.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [GLSL 着色器（GLSLShader）](/nodes/05/GLSLShader.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [裁剪图像（中心）（CenterCropImages）](/nodes/05/CenterCropImages.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [CropByBBoxes（CropByBBoxes）](/nodes/05/CropByBBoxes.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [裁剪图像（ImageCrop）](/nodes/05/ImageCrop.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [按遮罩裁剪图像（ImageCropToMask）](/nodes/05/ImageCropToMask.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [图像裁剪（ImageCropV2）](/nodes/05/ImageCropV2.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [图像翻转（ImageFlip）](/nodes/05/ImageFlip.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [外补画板（ImagePadForOutpaint）](/nodes/05/ImagePadForOutpaint.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [图像旋转（ImageRotate）](/nodes/05/ImageRotate.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [图像拼接（ImageStitch）](/nodes/05/ImageStitch.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [裁剪图像（随机）（RandomCropImages）](/nodes/05/RandomCropImages.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [调整尺寸并填充图像（ResizeAndPadImage）](/nodes/05/ResizeAndPadImage.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [调整图像/掩码大小（ResizeImageMaskNode）](/nodes/05/ResizeImageMaskNode.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [缩放图像（长边）（ResizeImagesByLongerEdge）](/nodes/05/ResizeImagesByLongerEdge.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [Resize Images by Shorter Edge（ResizeImagesByShorterEdge）](/nodes/05/ResizeImagesByShorterEdge.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [缩放图像（ImageScale）](/nodes/05/ImageScale.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [缩放图像（比例）（ImageScaleBy）](/nodes/05/ImageScaleBy.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [图像缩放到最大尺寸（ImageScaleToMaxDimension）](/nodes/05/ImageScaleToMaxDimension.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [缩放图像（像素）（ImageScaleToTotalPixels）](/nodes/05/ImageScaleToTotalPixels.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [使用模型放大图像（ImageUpscaleWithModel）](/nodes/05/ImageUpscaleWithModel.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [合成图像（遮罩）（ImageCompositeMasked）](/nodes/06/ImageCompositeMasked.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [合并图像Alpha（JoinImageWithAlpha）](/nodes/06/JoinImageWithAlpha.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [Porter-Duff图像合成（PorterDuffImageComposite）](/nodes/06/PorterDuffImageComposite.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [分离图像Alpha（SplitImageWithAlpha）](/nodes/06/SplitImageWithAlpha.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [批量mask（BatchMasksNode）](/nodes/06/BatchMasksNode.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [裁剪遮罩（CropMask）](/nodes/06/CropMask.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [羽化遮罩（FeatherMask）](/nodes/06/FeatherMask.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [扩展遮罩（GrowMask）](/nodes/06/GrowMask.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [图像颜色到遮罩（ImageColorToMask）](/nodes/06/ImageColorToMask.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [图像转换为遮罩（ImageToMask）](/nodes/06/ImageToMask.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [反转遮罩（InvertMask）](/nodes/06/InvertMask.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [合成遮罩（MaskComposite）](/nodes/06/MaskComposite.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [预览遮罩（MaskPreview）](/nodes/06/MaskPreview.md): 工作流终点：把结果写盘并回传前端预览。
+- [遮罩转换为图像（MaskToImage）](/nodes/06/MaskToImage.md): 把 MASK 可视化成 IMAGE，便于预览或再处理。
+- [纯块遮罩（SolidMask）](/nodes/06/SolidMask.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [遮罩阈值（ThresholdMask）](/nodes/06/ThresholdMask.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [VOIDQuadmaskPreprocess（VOIDQuadmaskPreprocess）](/nodes/06/VOIDQuadmaskPreprocess.md): 生成或修整 MASK（膨胀、羽化、反转、通道提取），供局部重绘和合成使用。
+- [WanDancerPadKeyframes（WanDancerPadKeyframes）](/nodes/07/WanDancerPadKeyframes.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [WanDancerPadKeyframesList（WanDancerPadKeyframesList）](/nodes/07/WanDancerPadKeyframesList.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [ConcatenateVideo（ConcatenateVideo）](/nodes/07/ConcatenateVideo.md): 对视频帧序列做组装、切分、插帧、编码，衔接图像链与视频输出。
+- [创建视频（CreateVideo）](/nodes/07/CreateVideo.md): 对视频帧序列做组装、切分、插帧、编码，衔接图像链与视频输出。
+- [帧插值（FrameInterpolate）](/nodes/07/FrameInterpolate.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [获取视频元素（GetVideoComponents）](/nodes/07/GetVideoComponents.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [加载视频（LoadVideo）](/nodes/07/LoadVideo.md): 对视频帧序列做组装、切分、插帧、编码，衔接图像链与视频输出。
+- [加载视频（来自文件夹）（LoadVideoDataSetFromFolder）](/nodes/07/LoadVideoDataSetFromFolder.md): 对视频帧序列做组装、切分、插帧、编码，衔接图像链与视频输出。
+- [加载视频-文本（来自文件夹）（LoadVideoTextDataSetFromFolder）](/nodes/07/LoadVideoTextDataSetFromFolder.md): 对视频帧序列做组装、切分、插帧、编码，衔接图像链与视频输出。
+- [保存视频（SaveVideo）](/nodes/07/SaveVideo.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存WEBM（SaveWEBM）](/nodes/07/SaveWEBM.md): 工作流终点：把结果写盘并回传前端预览。
+- [视频切片（Video Slice）](/nodes/07/Video Slice.md): 对视频帧序列做组装、切分、插帧、编码，衔接图像链与视频输出。
+- [裁剪视频（VideoCrop）](/nodes/07/VideoCrop.md): 工作流终点：把结果写盘并回传前端预览。
+- [采样视频帧（VideoFrameSample）](/nodes/07/VideoFrameSample.md): 对视频帧序列做组装、切分、插帧、编码，衔接图像链与视频输出。
+- [修剪视频（高级）（VideoTrim）](/nodes/07/VideoTrim.md): 工作流终点：把结果写盘并回传前端预览。
+- [打乱视频列表（ShuffleVideoDataset）](/nodes/07/ShuffleVideoDataset.md): 对视频帧序列做组装、切分、插帧、编码，衔接图像链与视频输出。
+- [打乱视频-文本对（ShuffleVideoTextDataset）](/nodes/07/ShuffleVideoTextDataset.md): 对视频帧序列做组装、切分、插帧、编码，衔接图像链与视频输出。
+- [LTXV预处理（LTXVPreprocess）](/nodes/07/LTXVPreprocess.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [裁剪视频（时间随机）（VideoRandomTemporalCrop）](/nodes/07/VideoRandomTemporalCrop.md): 对视频帧序列做组装、切分、插帧、编码，衔接图像链与视频输出。
+- [裁剪视频（时间）（VideoTemporalCrop）](/nodes/07/VideoTemporalCrop.md): 对视频帧序列做组装、切分、插帧、编码，衔接图像链与视频输出。
+- [音频调整音量（AudioAdjustVolume）](/nodes/08/AudioAdjustVolume.md): 处理 AUDIO 波形与音频潜空间，用于配音、音乐生成与音视频合成。
+- [音频拼接（AudioConcat）](/nodes/08/AudioConcat.md): 处理 AUDIO 波形与音频潜空间，用于配音、音乐生成与音视频合成。
+- [音频均衡器（三段）（AudioEqualizer3Band）](/nodes/08/AudioEqualizer3Band.md): 处理 AUDIO 波形与音频潜空间，用于配音、音乐生成与音视频合成。
+- [音频合并（AudioMerge）](/nodes/08/AudioMerge.md): 处理 AUDIO 波形与音频潜空间，用于配音、音乐生成与音视频合成。
+- [空音频（EmptyAudio）](/nodes/08/EmptyAudio.md): 处理 AUDIO 波形与音频潜空间，用于配音、音乐生成与音视频合成。
+- [音频通道合并（JoinAudioChannels）](/nodes/08/JoinAudioChannels.md): 处理 AUDIO 波形与音频潜空间，用于配音、音乐生成与音视频合成。
+- [加载音频（LoadAudio）](/nodes/08/LoadAudio.md): 处理 AUDIO 波形与音频潜空间，用于配音、音乐生成与音视频合成。
+- [预览音频（PreviewAudio）](/nodes/08/PreviewAudio.md): 工作流终点：把结果写盘并回传前端预览。
+- [录制音频（RecordAudio）](/nodes/08/RecordAudio.md): 处理 AUDIO 波形与音频潜空间，用于配音、音乐生成与音视频合成。
+- [保存音频（SaveAudio）](/nodes/08/SaveAudio.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存音频（高级）（SaveAudioAdvanced）](/nodes/08/SaveAudioAdvanced.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存音频 (MP3)（SaveAudioMP3）](/nodes/08/SaveAudioMP3.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存音频 (Opus)（SaveAudioOpus）](/nodes/08/SaveAudioOpus.md): 工作流终点：把结果写盘并回传前端预览。
+- [分离音频通道（SplitAudioChannels）](/nodes/08/SplitAudioChannels.md): 处理 AUDIO 波形与音频潜空间，用于配音、音乐生成与音视频合成。
+- [修剪音频时长（TrimAudioDuration）](/nodes/08/TrimAudioDuration.md): 处理 AUDIO 波形与音频潜空间，用于配音、音乐生成与音视频合成。
+- [文本前添加（AddTextPrefix）](/nodes/09/AddTextPrefix.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [文本后添加（AddTextSuffix）](/nodes/09/AddTextSuffix.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [构建 JSON 提示（Ideogram）（BuildJsonPromptIdeogram）](/nodes/09/BuildJsonPromptIdeogram.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [大小写转换器（CaseConverter）](/nodes/09/CaseConverter.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [数组转字符串（ConvertArrayToString）](/nodes/09/ConvertArrayToString.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [字典转字符串（ConvertDictionaryToString）](/nodes/09/ConvertDictionaryToString.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [从JSON提取字符串（JsonExtractString）](/nodes/09/JsonExtractString.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [融合文本序列（MergeTextLists）](/nodes/09/MergeTextLists.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [正则表达式提取（RegexExtract）](/nodes/09/RegexExtract.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [正则表达式匹配（RegexMatch）](/nodes/09/RegexMatch.md): 做布尔判断与开关，控制流程分支或参数是否生效。
+- [正则表达式替换（RegexReplace）](/nodes/09/RegexReplace.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [替换文本（ReplaceText）](/nodes/09/ReplaceText.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [保存文本（SaveText）](/nodes/09/SaveText.md): 工作流终点：把结果写盘并回传前端预览。
+- [比较（StringCompare）](/nodes/09/StringCompare.md): 做布尔判断与开关，控制流程分支或参数是否生效。
+- [连接（StringConcatenate）](/nodes/09/StringConcatenate.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [包含（StringContains）](/nodes/09/StringContains.md): 做布尔判断与开关，控制流程分支或参数是否生效。
+- [格式化文本（StringFormat）](/nodes/09/StringFormat.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [长度（StringLength）](/nodes/09/StringLength.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [替换（StringReplace）](/nodes/09/StringReplace.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [子字符串（StringSubstring）](/nodes/09/StringSubstring.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [修剪（StringTrim）](/nodes/09/StringTrim.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [清理空字符（StripWhitespace）](/nodes/09/StripWhitespace.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [TextGenerate（TextGenerate）](/nodes/09/TextGenerate.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [TextGenerateLTX2Prompt（TextGenerateLTX2Prompt）](/nodes/09/TextGenerateLTX2Prompt.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [绘制文字覆盖（TextOverlay）](/nodes/09/TextOverlay.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [文本半角（TextToLowercase）](/nodes/09/TextToLowercase.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [文本全角（TextToUppercase）](/nodes/09/TextToUppercase.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [截断文本（TruncateText）](/nodes/09/TruncateText.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [LoopIteration（LoopIteration）](/nodes/10/LoopIteration.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [LoopProgress（LoopProgress）](/nodes/10/LoopProgress.md): 工作流终点：把结果写盘并回传前端预览。
+- [LoopResult（LoopResult）](/nodes/10/LoopResult.md): 工作流终点：把结果写盘并回传前端预览。
+- [颜色转RGB整数（ColorToRGBInt）](/nodes/10/ColorToRGBInt.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [数学表达式（ComfyMathExpression）](/nodes/10/ComfyMathExpression.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [数字转换（ComfyNumberConvert）](/nodes/10/ComfyNumberConvert.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [创建边界框（CreateBoundingBoxes）](/nodes/10/CreateBoundingBoxes.md): 工作流终点：把结果写盘并回传前端预览。
+- [创建列表（CreateList）](/nodes/10/CreateList.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [曲线编辑器（CurveEditor）](/nodes/10/CurveEditor.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [自定义组合（CustomCombo）](/nodes/10/CustomCombo.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [GetItemFromList（GetItemFromList）](/nodes/10/GetItemFromList.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [图像直方图（ImageHistogram）](/nodes/10/ImageHistogram.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [预览任意（PreviewAny）](/nodes/10/PreviewAny.md): 工作流终点：把结果写盘并回传前端预览。
+- [分辨率选择器（ResolutionSelector）](/nodes/10/ResolutionSelector.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [种子（SeedNode）](/nodes/10/SeedNode.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [与（ComfyAndNode）](/nodes/10/ComfyAndNode.md): 做布尔判断与开关，控制流程分支或参数是否生效。
+- [非（ComfyNotNode）](/nodes/10/ComfyNotNode.md): 做布尔判断与开关，控制流程分支或参数是否生效。
+- [或（ComfyOrNode）](/nodes/10/ComfyOrNode.md): 做布尔判断与开关，控制流程分支或参数是否生效。
+- [切换（ComfySwitchNode）](/nodes/10/ComfySwitchNode.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [EndLoop（EndLoop）](/nodes/10/EndLoop.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [StartLoop（StartLoop）](/nodes/10/StartLoop.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [布尔值（PrimitiveBoolean）](/nodes/10/PrimitiveBoolean.md): 做布尔判断与开关，控制流程分支或参数是否生效。
+- [边界框（PrimitiveBoundingBox）](/nodes/10/PrimitiveBoundingBox.md): 构造矩形区域描述，用于局部处理、裁剪或检测框绘制。
+- [浮点数（PrimitiveFloat）](/nodes/10/PrimitiveFloat.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [整数（PrimitiveInt）](/nodes/10/PrimitiveInt.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [字符串（PrimitiveString）](/nodes/10/PrimitiveString.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [字符串（多行）（PrimitiveStringMultiline）](/nodes/10/PrimitiveStringMultiline.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [创建 3D 动画文件（BuildPoseFile）](/nodes/11/BuildPoseFile.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [Compose Camera Angle Prompt（CameraAngle）](/nodes/11/CameraAngle.md): 对字符串做拼接、替换、截取、正则、大小写等处理，串联起提示词的自动化生成。
+- [创建相机信息（CreateCameraInfo）](/nodes/11/CreateCameraInfo.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [获取 3D 组件（Get3DComponents）](/nodes/11/Get3DComponents.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [加载3D（Load3D）](/nodes/11/Load3D.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [加载3D（高级）（Load3DAdvanced）](/nodes/11/Load3DAdvanced.md): 输出整数（尺寸、帧数、计数等），用于把运行时信息接进参数口。
+- [创建 3D 文件（来自网格）（MeshToFile3D）](/nodes/11/MeshToFile3D.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [预览3D（Preview3D）](/nodes/11/Preview3D.md): 工作流终点：把结果写盘并回传前端预览。
+- [3D 预览（高级）（Preview3DAdvanced）](/nodes/11/Preview3DAdvanced.md): 工作流终点：把结果写盘并回传前端预览。
+- [预览 Splat（PreviewGaussianSplat）](/nodes/11/PreviewGaussianSplat.md): 工作流终点：把结果写盘并回传前端预览。
+- [预览点云（PreviewPointCloud）](/nodes/11/PreviewPointCloud.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存 3D（高级）（Save3DAdvanced）](/nodes/11/Save3DAdvanced.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存 Splat（SaveGaussianSplat）](/nodes/11/SaveGaussianSplat.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存GLB（SaveGLB）](/nodes/11/SaveGLB.md): 工作流终点：把结果写盘并回传前端预览。
+- [保存点云（SavePointCloud）](/nodes/11/SavePointCloud.md): 工作流终点：把结果写盘并回传前端预览。
+- [体素到网格（VoxelToMesh）](/nodes/11/VoxelToMesh.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [体素到网格（基础）（VoxelToMeshBasic）](/nodes/11/VoxelToMeshBasic.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [网格简化（DecimateMesh）](/nodes/11/DecimateMesh.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [填充孔洞（FillHoles）](/nodes/11/FillHoles.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [获取网格信息（GetMeshInfo）](/nodes/11/GetMeshInfo.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [合并网格（MergeMeshes）](/nodes/11/MergeMeshes.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [平滑网格法线（MeshSmoothNormals）](/nodes/11/MeshSmoothNormals.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [为网格着色（PaintMesh）](/nodes/11/PaintMesh.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [重新网格化网格（窄带 DC）（RemeshMesh）](/nodes/11/RemeshMesh.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [渲染网格（RenderMesh）](/nodes/11/RenderMesh.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [旋转网格（RotateMesh）](/nodes/11/RotateMesh.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [焊接顶点（WeldVertices）](/nodes/11/WeldVertices.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [获取 Splat（File3DToSplat）](/nodes/11/File3DToSplat.md): 处理 SPLAT 点云，用于实时渲染与 3D 重建。
+- [获取 Splat 数量（GetSplatCount）](/nodes/11/GetSplatCount.md): 处理 SPLAT 点云，用于实时渲染与 3D 重建。
+- [合并 Splats（MergeSplat）](/nodes/11/MergeSplat.md): 处理 SPLAT 点云，用于实时渲染与 3D 重建。
+- [渲染 Splat（RenderSplat）](/nodes/11/RenderSplat.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [创建 3D 文件（由 Splat）（SplatToFile3D）](/nodes/11/SplatToFile3D.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [从 Splat 提取网格（SplatToMesh）](/nodes/11/SplatToMesh.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [变换 Splat（TransformSplat）](/nodes/11/TransformSplat.md): 处理 SPLAT 点云，用于实时渲染与 3D 重建。
+- [将纹理应用到网格（ApplyTextureToMesh）](/nodes/11/ApplyTextureToMesh.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [烘焙环境光遮蔽（BakeAmbientOcclusion）](/nodes/11/BakeAmbientOcclusion.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [从网格烘焙法线贴图（BakeNormalMapFromMesh）](/nodes/11/BakeNormalMapFromMesh.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [从体素烘焙纹理（BakeTextureFromVoxel）](/nodes/11/BakeTextureFromVoxel.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [网格纹理转图像（MeshTextureToImage）](/nodes/11/MeshTextureToImage.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [渲染 UV 图集（RenderUVAtlas）](/nodes/11/RenderUVAtlas.md): 对 IMAGE 做缩放、裁剪、合成、滤镜、检测等，可多级串联。
+- [展开网格 UV（UnwrapMesh）](/nodes/11/UnwrapMesh.md): 处理 MESH 顶点与面片，衔接 3D 生成模型与导出。
+- [Wan块置换（wanBlockSwap）](/nodes/12/wanBlockSwap.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [EasyCache（EasyCache）](/nodes/12/EasyCache.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [惰性缓存（LazyCache）](/nodes/12/LazyCache.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [模型计算Dtype（ModelComputeDtype）](/nodes/12/ModelComputeDtype.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [CFG归一化（CFGNorm）](/nodes/12/CFGNorm.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [CFGZeroStar（CFGZeroStar）](/nodes/12/CFGZeroStar.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [LTXV 模态引导（音视频耦合）（LTXVModalityGuidance）](/nodes/12/LTXVModalityGuidance.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [LTXV 时空引导（STG）（LTXVSpatioTemporalGuidance）](/nodes/12/LTXVSpatioTemporalGuidance.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [归一化注意力引导（NAGuidance）](/nodes/12/NAGuidance.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [跳过层引导（DiT）（SkipLayerGuidanceDiT）](/nodes/12/SkipLayerGuidanceDiT.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [跳过层引导（DiT简化）（SkipLayerGuidanceDiTSimple）](/nodes/12/SkipLayerGuidanceDiTSimple.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [跳过层引导（SD3）（SkipLayerGuidanceSD3）](/nodes/12/SkipLayerGuidanceSD3.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [切向阻尼CFG（TCFG）](/nodes/12/TCFG.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [条件间隔范围（ConditioningTimestepsRange）](/nodes/12/ConditioningTimestepsRange.md): 按端口类型接入对应数据，完成自身的转换或计算。
+- [设置CLIP约束（SetClipHooks）](/nodes/12/SetClipHooks.md): 修改文本塔行为（层数、权重、钩子），串在 CLIP → CLIPTextEncode 之间。
+- [组合钩子（2 路）（CombineHooks2）](/nodes/12/CombineHooks2.md): 把 LoRA、条件、跳层等改动封装成可复用的钩子对象。
+- [组合钩子（4 路）（CombineHooks4）](/nodes/12/CombineHooks4.md): 把 LoRA、条件、跳层等改动封装成可复用的钩子对象。
+- [组合钩子（8 路）（CombineHooks8）](/nodes/12/CombineHooks8.md): 把 LoRA、条件、跳层等改动封装成可复用的钩子对象。
+- [条件对合并（PairConditioningCombine）](/nodes/12/PairConditioningCombine.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [双路条件默认合并（PairConditioningSetDefaultCombine）](/nodes/12/PairConditioningSetDefaultCombine.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [条件对设置属性（PairConditioningSetProperties）](/nodes/12/PairConditioningSetProperties.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [条件对设置属性合并（PairConditioningSetPropertiesAndCombine）](/nodes/12/PairConditioningSetPropertiesAndCombine.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [条件默认合并（ConditioningSetDefaultCombine）](/nodes/12/ConditioningSetDefaultCombine.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [条件设置属性（ConditioningSetProperties）](/nodes/12/ConditioningSetProperties.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [条件设置属性合并（ConditioningSetPropertiesAndCombine）](/nodes/12/ConditioningSetPropertiesAndCombine.md): 在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。
+- [创建约束LoRA（CreateHookLora）](/nodes/12/CreateHookLora.md): 把 LoRA、条件、跳层等改动封装成可复用的钩子对象。
+- [创建约束LoRA（仅模型）（CreateHookLoraModelOnly）](/nodes/12/CreateHookLoraModelOnly.md): 把 LoRA、条件、跳层等改动封装成可复用的钩子对象。
+- [创建约束模型为LoRA（CreateHookModelAsLora）](/nodes/12/CreateHookModelAsLora.md): 把 LoRA、条件、跳层等改动封装成可复用的钩子对象。
+- [创建约束模型为LoRA（仅模型）（CreateHookModelAsLoraModelOnly）](/nodes/12/CreateHookModelAsLoraModelOnly.md): 把 LoRA、条件、跳层等改动封装成可复用的钩子对象。
+- [创建约束关键帧（CreateHookKeyframe）](/nodes/12/CreateHookKeyframe.md): 定义钩子强度随时间步变化的曲线，用于分段控制 LoRA 或条件。
+- [从浮点数创建约束关键帧（CreateHookKeyframesFromFloats）](/nodes/12/CreateHookKeyframesFromFloats.md): 定义钩子强度随时间步变化的曲线，用于分段控制 LoRA 或条件。
+- [创建约束关键帧插值（CreateHookKeyframesInterpolated）](/nodes/12/CreateHookKeyframesInterpolated.md): 定义钩子强度随时间步变化的曲线，用于分段控制 LoRA 或条件。
+- [设置约束关键帧（SetHookKeyframes）](/nodes/12/SetHookKeyframes.md): 把 LoRA、条件、跳层等改动封装成可复用的钩子对象。
+- [多GPU CFG 拆分（MultiGPU_WorkUnits）](/nodes/12/MultiGPU_WorkUnits.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [选择 CLIP 设备（SelectCLIPDevice）](/nodes/12/SelectCLIPDevice.md): 修改文本塔行为（层数、权重、钩子），串在 CLIP → CLIPTextEncode 之间。
+- [选择模型设备（SelectModelDevice）](/nodes/12/SelectModelDevice.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [选择VAE设备（SelectVAEDevice）](/nodes/12/SelectVAEDevice.md): 单独加载 VAE 权重，供编码/解码节点使用（换 VAE 可改善色彩与细节）。
+- [差异扩散DifferentialDiffusion（DifferentialDiffusion）](/nodes/12/DifferentialDiffusion.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [Flux KV 缓存（FluxKVCache）](/nodes/12/FluxKVCache.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [FreSca（FreSca）](/nodes/12/FreSca.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [混合Latent（LatentBlend）](/nodes/12/LatentBlend.md): 对 LATENT 做缩放、拼接、裁剪、混合等操作，位于采样前后。
+- [保存LoRA（LoraSave）](/nodes/12/LoraSave.md): 工作流终点：把结果写盘并回传前端预览。
+- [真寻太可爱了，她应该有个更好的引导功能！！(。・ω・。)（Mahiro）](/nodes/12/Mahiro.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [Perp-Neg（已弃用，使用PerpNegGuider）（PerpNeg）](/nodes/12/PerpNeg.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [PerpNeg引导器（PerpNegGuider）](/nodes/12/PerpNegGuider.md): 把模型与正负条件封成一个 GUIDER，负责在每一步施加 CFG 或特殊引导策略。
+- [EuleCFG++采样器（SamplerEulerCFGpp）](/nodes/12/SamplerEulerCFGpp.md): 把某种采样算法封装成可连接的 SAMPLER 对象，是自定义采样流程的算法来源。
+- [SAG自注意力引导（SelfAttentionGuidance）](/nodes/12/SelfAttentionGuidance.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [Torch编译模型（TorchCompileModel）](/nodes/12/TorchCompileModel.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [CLIP注意力相乘（CLIPAttentionMultiply）](/nodes/12/CLIPAttentionMultiply.md): 修改文本塔行为（层数、权重、钩子），串在 CLIP → CLIPTextEncode 之间。
+- [UNet交叉注意力乘数（UNetCrossAttentionMultiply）](/nodes/12/UNetCrossAttentionMultiply.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [UNet自注意力乘数（UNetSelfAttentionMultiply）](/nodes/12/UNetSelfAttentionMultiply.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [UNet时间注意力乘数（UNetTemporalAttentionMultiply）](/nodes/12/UNetTemporalAttentionMultiply.md): 串在模型链中间：接收上游 MODEL，打补丁后再交给采样器，可无限级联。
+- [Stable Cascade_超分辨率ControlNet（StableCascade_SuperResolutionControlnet）](/nodes/12/StableCascade_SuperResolutionControlnet.md): 把像素图像压进潜空间，图生图、局部重绘的入口。
+- [全部节点索引](/nodes/index.md): 679 个内置节点按章节与分类排列的完整索引

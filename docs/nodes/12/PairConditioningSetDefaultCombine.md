@@ -1,0 +1,45 @@
+---
+title: "双路条件默认合并（PairConditioningSetDefaultCombine）"
+description: "在已编码的条件上叠加区域、遮罩、强度、时间区间等约束，插在编码器与采样器之间。"
+sidebar: false
+---
+
+<div class="node-meta"><code>PairConditioningSetDefaultCombine</code><span>advanced/hooks/cond pair</span><span>角色：条件修饰</span></div>
+
+同时处理正负两路条件的合并节点，常用于分段提示词。
+
+## 参数
+
+| 参数 | 类型 | 默认 / 范围 | 说明 |
+| --- | --- | --- | --- |
+| `positive` | CONDITIONING · 条件 | —（连线输入） | 你希望出现的内容，来自 CLIPTextEncode。 |
+| `negative` | CONDITIONING · 条件 | —（连线输入） | 你不希望出现的内容，CFG>1 时才生效。 |
+| `positive_DEFAULT` | CONDITIONING · 条件 | —（连线输入） | 你希望出现的内容，来自 CLIPTextEncode。 |
+| `negative_DEFAULT` | CONDITIONING · 条件 | —（连线输入） | 你不希望出现的内容，CFG>1 时才生效。 |
+| `hooks`（选填） | HOOKS · 钩子 | —（连线输入） | — |
+
+## 输出
+
+| 输出 | 类型 | 说明 |
+| --- | --- | --- |
+| positive | CONDITIONING | 条件 |
+| negative | CONDITIONING | 条件 |
+
+## 怎么接
+
+- **上游**：CLIPTextEncode / 条件节点
+- **下游**：KSampler.positive / negative
+- **接线**：上游接 CLIPTextEncode 出来的条件，输出继续接 KSampler 的 `positive`/`negative`；多个条件修饰可以串联，后面的会覆盖或叠加前面的区域/强度设置。
+
+## 使用案例
+
+属于「条件修饰」类节点，向下游提供条件，最终进采样器的 positive 或 negative。从 `positive`、`negative`、`positive_DEFAULT` 开始填就能跑起来。典型接法：`CLIPTextEncode` → 本节点 → `KSampler.positive`。输出类型是 CONDITIONING，只能接同类型的输入端口，颜色对不上就是接错了。
+
+## 端口与连线示意
+
+![PairConditioningSetDefaultCombine 端口与连线示意](/svg/PairConditioningSetDefaultCombine.svg)
+
+## 同类节点
+
+[条件对合并](/nodes/12/PairConditioningCombine) · [条件对设置属性](/nodes/12/PairConditioningSetProperties) · [条件对设置属性合并](/nodes/12/PairConditioningSetPropertiesAndCombine)
+

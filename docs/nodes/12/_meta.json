@@ -1,0 +1,267 @@
+[
+ {
+  "type": "file",
+  "name": "wanBlockSwap",
+  "label": "Wan块置换"
+ },
+ {
+  "type": "file",
+  "name": "EasyCache",
+  "label": "EasyCache"
+ },
+ {
+  "type": "file",
+  "name": "LazyCache",
+  "label": "惰性缓存"
+ },
+ {
+  "type": "file",
+  "name": "ModelComputeDtype",
+  "label": "模型计算Dtype"
+ },
+ {
+  "type": "file",
+  "name": "CFGNorm",
+  "label": "CFG归一化"
+ },
+ {
+  "type": "file",
+  "name": "CFGZeroStar",
+  "label": "CFGZeroStar"
+ },
+ {
+  "type": "file",
+  "name": "LTXVModalityGuidance",
+  "label": "LTXV 模态引导（音视频耦合）"
+ },
+ {
+  "type": "file",
+  "name": "LTXVSpatioTemporalGuidance",
+  "label": "LTXV 时空引导（STG）"
+ },
+ {
+  "type": "file",
+  "name": "NAGuidance",
+  "label": "归一化注意力引导"
+ },
+ {
+  "type": "file",
+  "name": "SkipLayerGuidanceDiT",
+  "label": "跳过层引导（DiT）"
+ },
+ {
+  "type": "file",
+  "name": "SkipLayerGuidanceDiTSimple",
+  "label": "跳过层引导（DiT简化）"
+ },
+ {
+  "type": "file",
+  "name": "SkipLayerGuidanceSD3",
+  "label": "跳过层引导（SD3）"
+ },
+ {
+  "type": "file",
+  "name": "TCFG",
+  "label": "切向阻尼CFG"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningTimestepsRange",
+  "label": "条件间隔范围"
+ },
+ {
+  "type": "file",
+  "name": "SetClipHooks",
+  "label": "设置CLIP约束"
+ },
+ {
+  "type": "file",
+  "name": "CombineHooks2",
+  "label": "组合钩子（2 路）"
+ },
+ {
+  "type": "file",
+  "name": "CombineHooks4",
+  "label": "组合钩子（4 路）"
+ },
+ {
+  "type": "file",
+  "name": "CombineHooks8",
+  "label": "组合钩子（8 路）"
+ },
+ {
+  "type": "file",
+  "name": "PairConditioningCombine",
+  "label": "条件对合并"
+ },
+ {
+  "type": "file",
+  "name": "PairConditioningSetDefaultCombine",
+  "label": "双路条件默认合并"
+ },
+ {
+  "type": "file",
+  "name": "PairConditioningSetProperties",
+  "label": "条件对设置属性"
+ },
+ {
+  "type": "file",
+  "name": "PairConditioningSetPropertiesAndCombine",
+  "label": "条件对设置属性合并"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningSetDefaultCombine",
+  "label": "条件默认合并"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningSetProperties",
+  "label": "条件设置属性"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningSetPropertiesAndCombine",
+  "label": "条件设置属性合并"
+ },
+ {
+  "type": "file",
+  "name": "CreateHookLora",
+  "label": "创建约束LoRA"
+ },
+ {
+  "type": "file",
+  "name": "CreateHookLoraModelOnly",
+  "label": "创建约束LoRA（仅模型）"
+ },
+ {
+  "type": "file",
+  "name": "CreateHookModelAsLora",
+  "label": "创建约束模型为LoRA"
+ },
+ {
+  "type": "file",
+  "name": "CreateHookModelAsLoraModelOnly",
+  "label": "创建约束模型为LoRA（仅模型）"
+ },
+ {
+  "type": "file",
+  "name": "CreateHookKeyframe",
+  "label": "创建约束关键帧"
+ },
+ {
+  "type": "file",
+  "name": "CreateHookKeyframesFromFloats",
+  "label": "从浮点数创建约束关键帧"
+ },
+ {
+  "type": "file",
+  "name": "CreateHookKeyframesInterpolated",
+  "label": "创建约束关键帧插值"
+ },
+ {
+  "type": "file",
+  "name": "SetHookKeyframes",
+  "label": "设置约束关键帧"
+ },
+ {
+  "type": "file",
+  "name": "MultiGPU_WorkUnits",
+  "label": "多GPU CFG 拆分"
+ },
+ {
+  "type": "file",
+  "name": "SelectCLIPDevice",
+  "label": "选择 CLIP 设备"
+ },
+ {
+  "type": "file",
+  "name": "SelectModelDevice",
+  "label": "选择模型设备"
+ },
+ {
+  "type": "file",
+  "name": "SelectVAEDevice",
+  "label": "选择VAE设备"
+ },
+ {
+  "type": "file",
+  "name": "DifferentialDiffusion",
+  "label": "差异扩散DifferentialDiffusion"
+ },
+ {
+  "type": "file",
+  "name": "FluxKVCache",
+  "label": "Flux KV 缓存"
+ },
+ {
+  "type": "file",
+  "name": "FreSca",
+  "label": "FreSca"
+ },
+ {
+  "type": "file",
+  "name": "LatentBlend",
+  "label": "混合Latent"
+ },
+ {
+  "type": "file",
+  "name": "LoraSave",
+  "label": "保存LoRA"
+ },
+ {
+  "type": "file",
+  "name": "Mahiro",
+  "label": "真寻太可爱了，她应该有个更好的引导功能！！(。・ω・。)"
+ },
+ {
+  "type": "file",
+  "name": "PerpNeg",
+  "label": "Perp-Neg（已弃用，使用PerpNegGuider）"
+ },
+ {
+  "type": "file",
+  "name": "PerpNegGuider",
+  "label": "PerpNeg引导器"
+ },
+ {
+  "type": "file",
+  "name": "SamplerEulerCFGpp",
+  "label": "EuleCFG++采样器"
+ },
+ {
+  "type": "file",
+  "name": "SelfAttentionGuidance",
+  "label": "SAG自注意力引导"
+ },
+ {
+  "type": "file",
+  "name": "TorchCompileModel",
+  "label": "Torch编译模型"
+ },
+ {
+  "type": "file",
+  "name": "CLIPAttentionMultiply",
+  "label": "CLIP注意力相乘"
+ },
+ {
+  "type": "file",
+  "name": "UNetCrossAttentionMultiply",
+  "label": "UNet交叉注意力乘数"
+ },
+ {
+  "type": "file",
+  "name": "UNetSelfAttentionMultiply",
+  "label": "UNet自注意力乘数"
+ },
+ {
+  "type": "file",
+  "name": "UNetTemporalAttentionMultiply",
+  "label": "UNet时间注意力乘数"
+ },
+ {
+  "type": "file",
+  "name": "StableCascade_SuperResolutionControlnet",
+  "label": "Stable Cascade_超分辨率ControlNet"
+ }
+]

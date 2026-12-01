@@ -1,0 +1,492 @@
+[
+ {
+  "type": "file",
+  "name": "AddLayer",
+  "label": "AddLayer"
+ },
+ {
+  "type": "file",
+  "name": "EmptyImage",
+  "label": "空图像"
+ },
+ {
+  "type": "file",
+  "name": "GetImageSize",
+  "label": "获取图像尺寸"
+ },
+ {
+  "type": "file",
+  "name": "ImageCompare",
+  "label": "图像对比"
+ },
+ {
+  "type": "file",
+  "name": "ImageCompositor",
+  "label": "创建分层图像"
+ },
+ {
+  "type": "file",
+  "name": "LayersFromBoundingBoxes",
+  "label": "LayersFromBoundingBoxes"
+ },
+ {
+  "type": "file",
+  "name": "LoadImage",
+  "label": "加载图像"
+ },
+ {
+  "type": "file",
+  "name": "LoadImageDataSetFromFolder",
+  "label": "加载图像数据集"
+ },
+ {
+  "type": "file",
+  "name": "LoadImageMask",
+  "label": "加载图像（作为遮罩）"
+ },
+ {
+  "type": "file",
+  "name": "LoadImageOutput",
+  "label": "加载图像（来自输出）"
+ },
+ {
+  "type": "file",
+  "name": "LoadImageTextDataSetFromFolder",
+  "label": "加载图像和文本数据集"
+ },
+ {
+  "type": "file",
+  "name": "Painter",
+  "label": "Painter"
+ },
+ {
+  "type": "file",
+  "name": "PreviewImage",
+  "label": "预览图像"
+ },
+ {
+  "type": "file",
+  "name": "SaveAnimatedPNG",
+  "label": "保存动画（APNG）"
+ },
+ {
+  "type": "file",
+  "name": "SaveAnimatedWEBP",
+  "label": "保存动画（WEBP）"
+ },
+ {
+  "type": "file",
+  "name": "SaveImage",
+  "label": "保存图像"
+ },
+ {
+  "type": "file",
+  "name": "SaveImageAdvanced",
+  "label": "保存图像（高级）"
+ },
+ {
+  "type": "file",
+  "name": "SaveImageDataSetToFolder",
+  "label": "保存图像数据集"
+ },
+ {
+  "type": "file",
+  "name": "SaveImageTextDataSetToFolder",
+  "label": "保存图像文本数据集"
+ },
+ {
+  "type": "file",
+  "name": "SaveSVGNode",
+  "label": "保存SVG"
+ },
+ {
+  "type": "file",
+  "name": "WebcamCapture",
+  "label": "网络摄像头捕获"
+ },
+ {
+  "type": "file",
+  "name": "AdjustBrightness",
+  "label": "调整亮度"
+ },
+ {
+  "type": "file",
+  "name": "AdjustContrast",
+  "label": "调整对比度"
+ },
+ {
+  "type": "file",
+  "name": "RemoveBackground",
+  "label": "移除背景"
+ },
+ {
+  "type": "file",
+  "name": "BatchImagesNode",
+  "label": "批量图像"
+ },
+ {
+  "type": "file",
+  "name": "ImageBatch",
+  "label": "组合图像批次"
+ },
+ {
+  "type": "file",
+  "name": "ImageDeduplication",
+  "label": "图像去重"
+ },
+ {
+  "type": "file",
+  "name": "ImageFromBatch",
+  "label": "从批次获取图像"
+ },
+ {
+  "type": "file",
+  "name": "ImageGrid",
+  "label": "图像表格"
+ },
+ {
+  "type": "file",
+  "name": "ImageMergeTileList",
+  "label": "将图块列表合并为图像"
+ },
+ {
+  "type": "file",
+  "name": "MergeImageLists",
+  "label": "融合图像序列"
+ },
+ {
+  "type": "file",
+  "name": "RebatchImages",
+  "label": "重设图像批次"
+ },
+ {
+  "type": "file",
+  "name": "RepeatImageBatch",
+  "label": "复制图像批次"
+ },
+ {
+  "type": "file",
+  "name": "ShuffleDataset",
+  "label": "打乱图像数据集"
+ },
+ {
+  "type": "file",
+  "name": "ShuffleImageTextDataset",
+  "label": "打乱图像文本数据集"
+ },
+ {
+  "type": "file",
+  "name": "SplitImageToTileList",
+  "label": "将图像拆分为图块列表"
+ },
+ {
+  "type": "file",
+  "name": "ImageColorSpace",
+  "label": "转换图像色彩空间"
+ },
+ {
+  "type": "file",
+  "name": "ImageInvert",
+  "label": "反转图像"
+ },
+ {
+  "type": "file",
+  "name": "ImageRGBToYUV",
+  "label": "图像RGB到YUV"
+ },
+ {
+  "type": "file",
+  "name": "ImageSDRToHDR",
+  "label": "SDR 转 HDR 图像"
+ },
+ {
+  "type": "file",
+  "name": "ImageYUVToRGB",
+  "label": "图像YUV到RGB"
+ },
+ {
+  "type": "file",
+  "name": "NormalizeImages",
+  "label": "规格化图像"
+ },
+ {
+  "type": "file",
+  "name": "DrawBBoxes",
+  "label": "绘制边界框"
+ },
+ {
+  "type": "file",
+  "name": "MediaPipeFaceLandmarker",
+  "label": "MediaPipe 人脸标记器"
+ },
+ {
+  "type": "file",
+  "name": "MediaPipeFaceMask",
+  "label": "MediaPipe 人脸蒙版"
+ },
+ {
+  "type": "file",
+  "name": "MediaPipeFaceMeshVisualize",
+  "label": "MediaPipe 人脸网格可视化"
+ },
+ {
+  "type": "file",
+  "name": "RTDETR_detect",
+  "label": "RT-DETR 检测"
+ },
+ {
+  "type": "file",
+  "name": "SAM3_Detect",
+  "label": "SAM3 检测"
+ },
+ {
+  "type": "file",
+  "name": "SAM3_TrackPreview",
+  "label": "SAM3 跟踪预览"
+ },
+ {
+  "type": "file",
+  "name": "SAM3_TrackToMask",
+  "label": "SAM3 跟踪转 mask"
+ },
+ {
+  "type": "file",
+  "name": "SAM3_VideoTrack",
+  "label": "SAM3 视频跟踪"
+ },
+ {
+  "type": "file",
+  "name": "SAM3DBody_FaceExpression",
+  "label": "将面部表情转换为 SAM3D Body"
+ },
+ {
+  "type": "file",
+  "name": "SAM3DBody_Loader",
+  "label": "加载 SAM3D Body 模型"
+ },
+ {
+  "type": "file",
+  "name": "SAM3DBody_Predict",
+  "label": "运行 SAM3D Body 预测"
+ },
+ {
+  "type": "file",
+  "name": "SAM3DBody_Render",
+  "label": "渲染 3D 身体姿势"
+ },
+ {
+  "type": "file",
+  "name": "SAM3DBody_Smooth",
+  "label": "平滑处理 SAM3D Body 姿态数据"
+ },
+ {
+  "type": "file",
+  "name": "SDPoseDrawKeypoints",
+  "label": "SDPoseDrawKeypoints"
+ },
+ {
+  "type": "file",
+  "name": "SDPoseFaceBBoxes",
+  "label": "SDPoseFaceBBoxes"
+ },
+ {
+  "type": "file",
+  "name": "SDPoseKeypointExtractor",
+  "label": "SDPoseKeypointExtractor"
+ },
+ {
+  "type": "file",
+  "name": "Canny",
+  "label": "Canny边缘检测"
+ },
+ {
+  "type": "file",
+  "name": "ColorTransfer",
+  "label": "ColorTransfer"
+ },
+ {
+  "type": "file",
+  "name": "ImageAddNoise",
+  "label": "图像添加噪声"
+ },
+ {
+  "type": "file",
+  "name": "ImageBlend",
+  "label": "混合图像"
+ },
+ {
+  "type": "file",
+  "name": "ImageBlur",
+  "label": "模糊图像"
+ },
+ {
+  "type": "file",
+  "name": "ImageQuantize",
+  "label": "量化图像"
+ },
+ {
+  "type": "file",
+  "name": "ImageSharpen",
+  "label": "锐化图像"
+ },
+ {
+  "type": "file",
+  "name": "Morphology",
+  "label": "图像形态学"
+ },
+ {
+  "type": "file",
+  "name": "DA3GeometryToMesh",
+  "label": "将DA3几何体转换为网格"
+ },
+ {
+  "type": "file",
+  "name": "DA3Inference",
+  "label": "运行 Depth Anything 3"
+ },
+ {
+  "type": "file",
+  "name": "DA3Render",
+  "label": "渲染 Depth Anything 3"
+ },
+ {
+  "type": "file",
+  "name": "MarigoldV2PostProcess",
+  "label": "Marigold V2 后处理"
+ },
+ {
+  "type": "file",
+  "name": "MoGeGeometryToFOV",
+  "label": "从 MoGe 几何数据获取视场"
+ },
+ {
+  "type": "file",
+  "name": "MoGeInference",
+  "label": "MoGe 推理"
+ },
+ {
+  "type": "file",
+  "name": "MoGePanoramaInference",
+  "label": "MoGe 全景推理"
+ },
+ {
+  "type": "file",
+  "name": "MoGePointMapToMesh",
+  "label": "MoGe 点云映射到网格"
+ },
+ {
+  "type": "file",
+  "name": "MoGeRender",
+  "label": "MoGe 渲染"
+ },
+ {
+  "type": "file",
+  "name": "SeedVR2PostProcessing",
+  "label": "后处理 SeedVR2 输出"
+ },
+ {
+  "type": "file",
+  "name": "SeedVR2Preprocess",
+  "label": "预处理 SeedVR2 输入"
+ },
+ {
+  "type": "file",
+  "name": "GLSLShader",
+  "label": "GLSL 着色器"
+ },
+ {
+  "type": "file",
+  "name": "CenterCropImages",
+  "label": "裁剪图像（中心）"
+ },
+ {
+  "type": "file",
+  "name": "CropByBBoxes",
+  "label": "CropByBBoxes"
+ },
+ {
+  "type": "file",
+  "name": "ImageCrop",
+  "label": "裁剪图像"
+ },
+ {
+  "type": "file",
+  "name": "ImageCropToMask",
+  "label": "按遮罩裁剪图像"
+ },
+ {
+  "type": "file",
+  "name": "ImageCropV2",
+  "label": "图像裁剪"
+ },
+ {
+  "type": "file",
+  "name": "ImageFlip",
+  "label": "图像翻转"
+ },
+ {
+  "type": "file",
+  "name": "ImagePadForOutpaint",
+  "label": "外补画板"
+ },
+ {
+  "type": "file",
+  "name": "ImageRotate",
+  "label": "图像旋转"
+ },
+ {
+  "type": "file",
+  "name": "ImageStitch",
+  "label": "图像拼接"
+ },
+ {
+  "type": "file",
+  "name": "RandomCropImages",
+  "label": "裁剪图像（随机）"
+ },
+ {
+  "type": "file",
+  "name": "ResizeAndPadImage",
+  "label": "调整尺寸并填充图像"
+ },
+ {
+  "type": "file",
+  "name": "ResizeImageMaskNode",
+  "label": "调整图像/掩码大小"
+ },
+ {
+  "type": "file",
+  "name": "ResizeImagesByLongerEdge",
+  "label": "缩放图像（长边）"
+ },
+ {
+  "type": "file",
+  "name": "ResizeImagesByShorterEdge",
+  "label": "Resize Images by Shorter Edge"
+ },
+ {
+  "type": "file",
+  "name": "ImageScale",
+  "label": "缩放图像"
+ },
+ {
+  "type": "file",
+  "name": "ImageScaleBy",
+  "label": "缩放图像（比例）"
+ },
+ {
+  "type": "file",
+  "name": "ImageScaleToMaxDimension",
+  "label": "图像缩放到最大尺寸"
+ },
+ {
+  "type": "file",
+  "name": "ImageScaleToTotalPixels",
+  "label": "缩放图像（像素）"
+ },
+ {
+  "type": "file",
+  "name": "ImageUpscaleWithModel",
+  "label": "使用模型放大图像"
+ }
+]

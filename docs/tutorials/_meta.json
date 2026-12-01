@@ -1,0 +1,9 @@
+[
+  { "type": "file", "name": "index", "label": "教程总览" },
+  { "type": "file", "name": "install", "label": "安装与启动" },
+  { "type": "file", "name": "interface", "label": "界面导览" },
+  { "type": "file", "name": "first-image", "label": "第一个文生图" },
+  { "type": "file", "name": "models", "label": "模型体系与存放" },
+  { "type": "file", "name": "prompt", "label": "提示词写法" },
+  { "type": "file", "name": "shortcuts", "label": "快捷键大全" }
+]

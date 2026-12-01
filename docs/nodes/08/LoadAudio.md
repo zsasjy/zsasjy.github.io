@@ -1,0 +1,40 @@
+---
+title: "加载音频（LoadAudio）"
+description: "处理 AUDIO 波形与音频潜空间，用于配音、音乐生成与音视频合成。"
+sidebar: false
+---
+
+<div class="node-meta"><code>LoadAudio</code><span>audio</span><span>角色：音频处理</span><span class="star">★ 常用节点</span></div>
+
+LoadAudio 节点从输入目录加载音频文件，并将其转换为 ComfyUI 中其他音频节点可处理的格式。它会读取音频文件，提取波形数据和采样率，供下游音频处理任务使用。
+
+## 参数
+
+| 参数 | 类型 | 默认 / 范围 | 说明 |
+| --- | --- | --- | --- |
+| `audio` | COMBO | 文件/选项（运行时列出） | 包含波形和采样率信息的音频数据 |
+
+## 输出
+
+| 输出 | 类型 | 说明 |
+| --- | --- | --- |
+| AUDIO | AUDIO | 音频 |
+
+## 怎么接
+
+- **上游**：LoadAudio / 音频 VAE 解码
+- **下游**：SaveAudio / CreateVideo
+- **接线**：接在 LoadAudio / 音频解码之后，输出接 SaveAudio 或 CreateVideo 的音轨口。
+
+## 使用案例
+
+属于「音频处理」类节点，向下游提供音频数据。从 `audio`（文件/选项（运行时列出）） 开始填就能跑起来。典型接法：`LoadAudio` → 本节点 → `SaveAudio`。输出类型是 AUDIO，只能接同类型的输入端口，颜色对不上就是接错了。
+
+## 端口与连线示意
+
+![LoadAudio 端口与连线示意](/svg/LoadAudio.svg)
+
+## 同类节点
+
+[音频调整音量](/nodes/08/AudioAdjustVolume) · [音频拼接](/nodes/08/AudioConcat) · [音频合并](/nodes/08/AudioMerge) · [空音频](/nodes/08/EmptyAudio) · [音频通道合并](/nodes/08/JoinAudioChannels) · [预览音频](/nodes/08/PreviewAudio) · [保存音频](/nodes/08/SaveAudio) · [分离音频通道](/nodes/08/SplitAudioChannels) · [音频均衡器（三段）](/nodes/08/AudioEqualizer3Band) · [录制音频](/nodes/08/RecordAudio) · [保存音频（高级）](/nodes/08/SaveAudioAdvanced) · [保存音频 (MP3)](/nodes/08/SaveAudioMP3)
+

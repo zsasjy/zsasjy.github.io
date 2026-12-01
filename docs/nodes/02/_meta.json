@@ -1,0 +1,267 @@
+[
+ {
+  "type": "file",
+  "name": "KSampler",
+  "label": "K采样器"
+ },
+ {
+  "type": "file",
+  "name": "KSamplerAdvanced",
+  "label": "K采样器（高级）"
+ },
+ {
+  "type": "file",
+  "name": "APG",
+  "label": "自适应投影引导"
+ },
+ {
+  "type": "file",
+  "name": "SamplerCustom",
+  "label": "自定义采样器"
+ },
+ {
+  "type": "file",
+  "name": "SamplerCustomAdvanced",
+  "label": "自定义采样器（高级）"
+ },
+ {
+  "type": "file",
+  "name": "BasicGuider",
+  "label": "基本引导器"
+ },
+ {
+  "type": "file",
+  "name": "CFGGuider",
+  "label": "CFG引导器"
+ },
+ {
+  "type": "file",
+  "name": "CFGOverride",
+  "label": "CFG 覆盖"
+ },
+ {
+  "type": "file",
+  "name": "DualCFGGuider",
+  "label": "双CFG引导器"
+ },
+ {
+  "type": "file",
+  "name": "DualModelGuider",
+  "label": "双模型 CFG 指导器"
+ },
+ {
+  "type": "file",
+  "name": "LTXVDualCFGGuider",
+  "label": "LTXV 双CFG引导器"
+ },
+ {
+  "type": "file",
+  "name": "VideoLinearCFGGuidance",
+  "label": "视频线性CFG引导"
+ },
+ {
+  "type": "file",
+  "name": "VideoTriangleCFGGuidance",
+  "label": "视频三角形CFG引导"
+ },
+ {
+  "type": "file",
+  "name": "AddNoise",
+  "label": "添加噪波"
+ },
+ {
+  "type": "file",
+  "name": "DisableNoise",
+  "label": "禁用噪波"
+ },
+ {
+  "type": "file",
+  "name": "RandomNoise",
+  "label": "随机噪波"
+ },
+ {
+  "type": "file",
+  "name": "KSamplerSelect",
+  "label": "K采样器选择"
+ },
+ {
+  "type": "file",
+  "name": "SamplerARVideo",
+  "label": "采样器 AR 视频"
+ },
+ {
+  "type": "file",
+  "name": "SamplerDPMAdaptative",
+  "label": "DPMAdaptative采样器"
+ },
+ {
+  "type": "file",
+  "name": "SamplerDPMPP_2M_SDE",
+  "label": "DPMPP_2M_SDE采样器"
+ },
+ {
+  "type": "file",
+  "name": "SamplerDPMPP_2S_Ancestral",
+  "label": "DPMPP_2S_Ancestral采样器"
+ },
+ {
+  "type": "file",
+  "name": "SamplerDPMPP_3M_SDE",
+  "label": "DPMPP_3M_SDE采样器"
+ },
+ {
+  "type": "file",
+  "name": "SamplerDPMPP_SDE",
+  "label": "DPMPP_SDE采样器"
+ },
+ {
+  "type": "file",
+  "name": "SamplerER_SDE",
+  "label": "ER_SDE采样器"
+ },
+ {
+  "type": "file",
+  "name": "SamplerEulerAncestral",
+  "label": "EulerAncestral采样器"
+ },
+ {
+  "type": "file",
+  "name": "SamplerEulerAncestralCFGPP",
+  "label": "EulerAncestralCFG++采样器"
+ },
+ {
+  "type": "file",
+  "name": "SamplerLCM",
+  "label": "SamplerLCM"
+ },
+ {
+  "type": "file",
+  "name": "SamplerLCMUpscale",
+  "label": "LCM缩放采样器"
+ },
+ {
+  "type": "file",
+  "name": "SamplerLMS",
+  "label": "LMS采样器"
+ },
+ {
+  "type": "file",
+  "name": "SamplerSASolver",
+  "label": "SASolver采样器"
+ },
+ {
+  "type": "file",
+  "name": "SamplerSEEDS2",
+  "label": "SEEDS2采样器"
+ },
+ {
+  "type": "file",
+  "name": "VOIDSampler",
+  "label": "VOIDSampler"
+ },
+ {
+  "type": "file",
+  "name": "AlignYourStepsScheduler",
+  "label": "AlignYourSteps调度器"
+ },
+ {
+  "type": "file",
+  "name": "BasicScheduler",
+  "label": "基本调度器"
+ },
+ {
+  "type": "file",
+  "name": "BetaSamplingScheduler",
+  "label": "Beta采样调度器"
+ },
+ {
+  "type": "file",
+  "name": "ExponentialScheduler",
+  "label": "Exponential调度器"
+ },
+ {
+  "type": "file",
+  "name": "Flux2Scheduler",
+  "label": "Flux2调度器"
+ },
+ {
+  "type": "file",
+  "name": "GITSScheduler",
+  "label": "GITS调度器"
+ },
+ {
+  "type": "file",
+  "name": "Ideogram4Scheduler",
+  "label": "Ideogram 4 调度器"
+ },
+ {
+  "type": "file",
+  "name": "KarrasScheduler",
+  "label": "Karras调度器"
+ },
+ {
+  "type": "file",
+  "name": "LaplaceScheduler",
+  "label": "Laplace调度器"
+ },
+ {
+  "type": "file",
+  "name": "LTXVScheduler",
+  "label": "LTXV调度器"
+ },
+ {
+  "type": "file",
+  "name": "OptimalStepsScheduler",
+  "label": "OptimalSteps调度器"
+ },
+ {
+  "type": "file",
+  "name": "PolyexponentialScheduler",
+  "label": "Polyexponential调度器"
+ },
+ {
+  "type": "file",
+  "name": "SDTurboScheduler",
+  "label": "SDTurbo调度器"
+ },
+ {
+  "type": "file",
+  "name": "VPScheduler",
+  "label": "VPS调度器"
+ },
+ {
+  "type": "file",
+  "name": "ExtendIntermediateSigmas",
+  "label": "插值扩展Sigmas"
+ },
+ {
+  "type": "file",
+  "name": "FlipSigmas",
+  "label": "翻转Sigma"
+ },
+ {
+  "type": "file",
+  "name": "ManualSigmas",
+  "label": "自定义Sigmas"
+ },
+ {
+  "type": "file",
+  "name": "SamplingPercentToSigma",
+  "label": "采样比到Sigma"
+ },
+ {
+  "type": "file",
+  "name": "SetFirstSigma",
+  "label": "设置第一个Sigma"
+ },
+ {
+  "type": "file",
+  "name": "SplitSigmas",
+  "label": "分离Sigma"
+ },
+ {
+  "type": "file",
+  "name": "SplitSigmasDenoise",
+  "label": "分离Sigma降噪"
+ }
+]

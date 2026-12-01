@@ -1,0 +1,9 @@
+[
+  { "type": "file", "name": "index", "label": "案例总览" },
+  { "type": "file", "name": "text2img", "label": "文生图 · 含 LoRA" },
+  { "type": "file", "name": "img2img", "label": "图生图 · 重绘" },
+  { "type": "file", "name": "inpaint", "label": "局部重绘 · 遮罩" },
+  { "type": "file", "name": "upscale", "label": "高清放大 · 二次采样" },
+  { "type": "file", "name": "text2video", "label": "文生视频" },
+  { "type": "file", "name": "img2video", "label": "图生视频" }
+]

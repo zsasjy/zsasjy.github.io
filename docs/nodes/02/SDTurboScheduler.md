@@ -1,0 +1,46 @@
+---
+title: "SDTurbo调度器（SDTurboScheduler）"
+description: "生成每一步对应的噪声强度序列（sigmas），决定自定义采样流程的步长曲线。"
+sidebar: false
+---
+
+<div class="node-meta"><code>SDTurboScheduler</code><span>model/sampling/schedulers</span><span>角色：噪声调度表</span></div>
+
+SDTurboScheduler 专为生成图像采样所需的 sigma 值序列而设计，可根据去噪程度和指定的步数调整序列。它利用特定模型的采样能力生成这些 sigma 值，这些值对于控制图像生成过程中的去噪过程至关重要。
+
+## 参数
+
+| 参数 | 类型 | 默认 / 范围 | 说明 |
+| --- | --- | --- | --- |
+| `model` | MODEL · 扩散模型 | —（连线输入） | 扩散模型（UNet/DiT）。通常来自 CheckpointLoaderSimple 或 UNETLoader。 |
+| `steps` | INT | 1 ~ 10 | 去噪迭代次数。SD1.5 常用 20-30，SDXL 25-35，Flux/Qwen 20-30；过高收益递减。 |
+| `denoise` | FLOAT | 0 ~ 1.0，步长 0.01 | 1.0 = 完全重绘；0.4-0.6 图生图保留原构图；局部重绘常用 0.6-0.85。 |
+
+## 输出
+
+| 输出 | 类型 | 说明 |
+| --- | --- | --- |
+| SIGMAS | SIGMAS | 调度表 |
+
+## 怎么接
+
+- **上游**：CheckpointLoaderSimple / UNETLoader
+- **下游**：SamplerCustomAdvanced / SplitSigmas
+- **接线**：输出 SIGMAS 给 SamplerCustomAdvanced 的 `sigmas`，或先经 SplitSigmas / SetFirstSigma 改造；它决定了每一步的噪声水平，等价于传统流程里的「调度器 + 步数」。
+
+## 使用案例
+
+属于「噪声调度表」类节点，向下游提供采样调度表。从 `model`、`steps`（1）、`denoise`（1.0） 开始填就能跑起来。典型接法：`CheckpointLoaderSimple` → 本节点 → `SamplerCustomAdvanced`。注意：降噪强度是图生图的核心旋钮：0.3-0.45 微调风格，0.55-0.7 换风格，0.85 以上接近重绘。
+
+## 端口与连线示意
+
+![SDTurboScheduler 端口与连线示意](/svg/SDTurboScheduler.svg)
+
+## 实战提示
+
+- 降噪强度是图生图的核心旋钮：0.3-0.45 微调风格，0.55-0.7 换风格，0.85 以上接近重绘。
+
+## 同类节点
+
+[基本调度器](/nodes/02/BasicScheduler) · [Karras调度器](/nodes/02/KarrasScheduler) · [AlignYourSteps调度器](/nodes/02/AlignYourStepsScheduler) · [Beta采样调度器](/nodes/02/BetaSamplingScheduler) · [Exponential调度器](/nodes/02/ExponentialScheduler) · [Flux2调度器](/nodes/02/Flux2Scheduler) · [GITS调度器](/nodes/02/GITSScheduler) · [Ideogram 4 调度器](/nodes/02/Ideogram4Scheduler) · [LTXV调度器](/nodes/02/LTXVScheduler) · [Laplace调度器](/nodes/02/LaplaceScheduler) · [OptimalSteps调度器](/nodes/02/OptimalStepsScheduler) · [Polyexponential调度器](/nodes/02/PolyexponentialScheduler)
+

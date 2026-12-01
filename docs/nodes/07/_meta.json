@@ -1,0 +1,102 @@
+[
+ {
+  "type": "file",
+  "name": "WanDancerPadKeyframes",
+  "label": "WanDancerPadKeyframes"
+ },
+ {
+  "type": "file",
+  "name": "WanDancerPadKeyframesList",
+  "label": "WanDancerPadKeyframesList"
+ },
+ {
+  "type": "file",
+  "name": "ConcatenateVideo",
+  "label": "ConcatenateVideo"
+ },
+ {
+  "type": "file",
+  "name": "CreateVideo",
+  "label": "创建视频"
+ },
+ {
+  "type": "file",
+  "name": "FrameInterpolate",
+  "label": "帧插值"
+ },
+ {
+  "type": "file",
+  "name": "GetVideoComponents",
+  "label": "获取视频元素"
+ },
+ {
+  "type": "file",
+  "name": "LoadVideo",
+  "label": "加载视频"
+ },
+ {
+  "type": "file",
+  "name": "LoadVideoDataSetFromFolder",
+  "label": "加载视频（来自文件夹）"
+ },
+ {
+  "type": "file",
+  "name": "LoadVideoTextDataSetFromFolder",
+  "label": "加载视频-文本（来自文件夹）"
+ },
+ {
+  "type": "file",
+  "name": "SaveVideo",
+  "label": "保存视频"
+ },
+ {
+  "type": "file",
+  "name": "SaveWEBM",
+  "label": "保存WEBM"
+ },
+ {
+  "type": "file",
+  "name": "Video Slice",
+  "label": "视频切片"
+ },
+ {
+  "type": "file",
+  "name": "VideoCrop",
+  "label": "裁剪视频"
+ },
+ {
+  "type": "file",
+  "name": "VideoFrameSample",
+  "label": "采样视频帧"
+ },
+ {
+  "type": "file",
+  "name": "VideoTrim",
+  "label": "修剪视频（高级）"
+ },
+ {
+  "type": "file",
+  "name": "ShuffleVideoDataset",
+  "label": "打乱视频列表"
+ },
+ {
+  "type": "file",
+  "name": "ShuffleVideoTextDataset",
+  "label": "打乱视频-文本对"
+ },
+ {
+  "type": "file",
+  "name": "LTXVPreprocess",
+  "label": "LTXV预处理"
+ },
+ {
+  "type": "file",
+  "name": "VideoRandomTemporalCrop",
+  "label": "裁剪视频（时间随机）"
+ },
+ {
+  "type": "file",
+  "name": "VideoTemporalCrop",
+  "label": "裁剪视频（时间）"
+ }
+]

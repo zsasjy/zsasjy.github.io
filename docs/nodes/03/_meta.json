@@ -1,0 +1,687 @@
+[
+ {
+  "type": "file",
+  "name": "AudioEncoderEncode",
+  "label": "音频编码器编码"
+ },
+ {
+  "type": "file",
+  "name": "CLIPSetLastLayer",
+  "label": "ClipSetLastLayer"
+ },
+ {
+  "type": "file",
+  "name": "CLIPTextEncode",
+  "label": "ClipTextEncode"
+ },
+ {
+  "type": "file",
+  "name": "CLIPTextEncodeControlnet",
+  "label": "CLIP文本编码(ControlNet)"
+ },
+ {
+  "type": "file",
+  "name": "CLIPVisionEncode",
+  "label": "CLIP视觉编码"
+ },
+ {
+  "type": "file",
+  "name": "InpaintModelConditioning",
+  "label": "内补模型条件"
+ },
+ {
+  "type": "file",
+  "name": "NormalizeVideoLatentStart",
+  "label": "规格化视频Latent"
+ },
+ {
+  "type": "file",
+  "name": "PiDConditioning",
+  "label": "PiD 条件处理"
+ },
+ {
+  "type": "file",
+  "name": "ReferenceLatent",
+  "label": "参考Latent"
+ },
+ {
+  "type": "file",
+  "name": "ReferenceMultiLatent",
+  "label": "多参考潜空间"
+ },
+ {
+  "type": "file",
+  "name": "ReferenceTimbreAudio",
+  "label": "ReferenceTimbreAudio"
+ },
+ {
+  "type": "file",
+  "name": "SaveConditioning",
+  "label": "保存条件"
+ },
+ {
+  "type": "file",
+  "name": "SeedVR2Conditioning",
+  "label": "应用 SeedVR2 条件"
+ },
+ {
+  "type": "file",
+  "name": "StyleModelApply",
+  "label": "应用风格模型"
+ },
+ {
+  "type": "file",
+  "name": "T5TokenizerOptions",
+  "label": "T5Tokenizer设置"
+ },
+ {
+  "type": "file",
+  "name": "unCLIPConditioning",
+  "label": "unCLIP条件"
+ },
+ {
+  "type": "file",
+  "name": "TextEncodeAceStepAudio",
+  "label": "文本音频编码（AceStep）"
+ },
+ {
+  "type": "file",
+  "name": "TextEncodeAceStepAudio1.5",
+  "label": "TextEncodeAceStepAudio1.5"
+ },
+ {
+  "type": "file",
+  "name": "ARVideoI2V",
+  "label": "ARVideoI2V"
+ },
+ {
+  "type": "file",
+  "name": "BerniniConditioning",
+  "label": "BerniniConditioning"
+ },
+ {
+  "type": "file",
+  "name": "TextEncodeBooguEdit",
+  "label": "TextEncodeBooguEdit"
+ },
+ {
+  "type": "file",
+  "name": "ControlNetApply",
+  "label": "应用ControlNet（旧版）"
+ },
+ {
+  "type": "file",
+  "name": "ControlNetApplyAdvanced",
+  "label": "应用ControlNet（旧版高级）"
+ },
+ {
+  "type": "file",
+  "name": "ControlNetApplySD3",
+  "label": "应用ControlNet"
+ },
+ {
+  "type": "file",
+  "name": "ControlNetInpaintingAliMamaApply",
+  "label": "应用ControlNet（阿里妈妈局部重绘）"
+ },
+ {
+  "type": "file",
+  "name": "SetUnionControlNetType",
+  "label": "设置UnionControlNet类型"
+ },
+ {
+  "type": "file",
+  "name": "CosmosImageToVideoLatent",
+  "label": "图像到视频Latent（Cosmos）"
+ },
+ {
+  "type": "file",
+  "name": "CosmosPredict2ImageToVideoLatent",
+  "label": "图像到视频Latent（CosmosPredict2）"
+ },
+ {
+  "type": "file",
+  "name": "CLIPTextEncodeFlux",
+  "label": "ClipTextEncodeFlux"
+ },
+ {
+  "type": "file",
+  "name": "Flux3LayoutPrompt",
+  "label": "Flux 布局提示词"
+ },
+ {
+  "type": "file",
+  "name": "FluxDisableGuidance",
+  "label": "Flux禁用指导"
+ },
+ {
+  "type": "file",
+  "name": "FluxGuidance",
+  "label": "Flux引导"
+ },
+ {
+  "type": "file",
+  "name": "FluxKontextImageScale",
+  "label": "图像缩放为FluxKontext"
+ },
+ {
+  "type": "file",
+  "name": "FluxKontextMultiReferenceLatentMethod",
+  "label": "FluxKontext多参考潜在方法"
+ },
+ {
+  "type": "file",
+  "name": "GLIGENTextBoxApply",
+  "label": "GLIGEN文本框应用"
+ },
+ {
+  "type": "file",
+  "name": "CLIPTextEncodeHiDream",
+  "label": "CLIP文本编码（HiDream）"
+ },
+ {
+  "type": "file",
+  "name": "HiDreamO1ReferenceImages",
+  "label": "HiDream-O1 参考图像"
+ },
+ {
+  "type": "file",
+  "name": "Hunyuan3Dv2Conditioning",
+  "label": "Hunyuan3Dv2条件"
+ },
+ {
+  "type": "file",
+  "name": "Hunyuan3Dv2ConditioningMultiView",
+  "label": "Hunyuan3Dv2条件多视角"
+ },
+ {
+  "type": "file",
+  "name": "CLIPTextEncodeHunyuanDiT",
+  "label": "ClipTextEncodeHunyuanDit"
+ },
+ {
+  "type": "file",
+  "name": "HunyuanImageToVideo",
+  "label": "图像到视频（Hunyuan）"
+ },
+ {
+  "type": "file",
+  "name": "HunyuanRefinerLatent",
+  "label": "HunyuanRefinerLatent"
+ },
+ {
+  "type": "file",
+  "name": "HunyuanVideo15ImageToVideo",
+  "label": "图像到视频（Hunyuan Video 15 ）"
+ },
+ {
+  "type": "file",
+  "name": "HunyuanVideo15SuperResolution",
+  "label": "Hunyuan Video 15超分辨率"
+ },
+ {
+  "type": "file",
+  "name": "TextEncodeHunyuanVideo_ImageToVideo",
+  "label": "文本编码（Hunyuan视频_图像到视频）"
+ },
+ {
+  "type": "file",
+  "name": "InstructPixToPixConditioning",
+  "label": "InstructPixToPix条件"
+ },
+ {
+  "type": "file",
+  "name": "TextEncodeJoyImageEdit",
+  "label": "TextEncodeJoyImageEdit"
+ },
+ {
+  "type": "file",
+  "name": "CLIPTextEncodeKandinsky5",
+  "label": "CLIP文本编码（Kandinsky5）"
+ },
+ {
+  "type": "file",
+  "name": "Kandinsky5ImageToVideo",
+  "label": "图像到视频（Kandinsky5）"
+ },
+ {
+  "type": "file",
+  "name": "LotusConditioning",
+  "label": "Lotus条件"
+ },
+ {
+  "type": "file",
+  "name": "GetICLoRAParameters",
+  "label": "获取 IC-LoRA 参数"
+ },
+ {
+  "type": "file",
+  "name": "LTXVAddGeneratedKeyframes",
+  "label": "LTXV 添加生成的关键帧"
+ },
+ {
+  "type": "file",
+  "name": "LTXVAddGuide",
+  "label": "LTXV添加指导"
+ },
+ {
+  "type": "file",
+  "name": "LTXVAddLatentGuide",
+  "label": "LTXV 添加潜空间引导"
+ },
+ {
+  "type": "file",
+  "name": "LTXVConditioning",
+  "label": "LTXV条件"
+ },
+ {
+  "type": "file",
+  "name": "LTXVCropGuides",
+  "label": "LTXV裁剪指导"
+ },
+ {
+  "type": "file",
+  "name": "LTXVDurationPredictor",
+  "label": "LTXV 时长预测器"
+ },
+ {
+  "type": "file",
+  "name": "LTXVGeneratedKeyframesToGuides",
+  "label": "LTXV 将生成的关键帧转为引导"
+ },
+ {
+  "type": "file",
+  "name": "LTXVImgToVideo",
+  "label": "图像到视频（LTXV）"
+ },
+ {
+  "type": "file",
+  "name": "LTXVImgToVideoInplace",
+  "label": "LTXV图像转视频（原地）"
+ },
+ {
+  "type": "file",
+  "name": "LTXVReferenceAudio",
+  "label": "LTXV 参考音频（ID-LoRA）"
+ },
+ {
+  "type": "file",
+  "name": "LTXVSeparateGeneratedKeyframes",
+  "label": "LTXV 分离生成的关键帧"
+ },
+ {
+  "type": "file",
+  "name": "CLIPTextEncodeLumina2",
+  "label": "CLIP文本编码（Lumina2）"
+ },
+ {
+  "type": "file",
+  "name": "TextEncodeMageFlowEdit",
+  "label": "TextEncodeMageFlowEdit"
+ },
+ {
+  "type": "file",
+  "name": "TextEncodeMingImageEdit",
+  "label": "Text Encode Ming Image Edit"
+ },
+ {
+  "type": "file",
+  "name": "MiniMaxH3AddGuide",
+  "label": "为 MiniMax H3 添加引导"
+ },
+ {
+  "type": "file",
+  "name": "MiniMaxH3ImageToVideo",
+  "label": "MiniMax H3 图像转视频"
+ },
+ {
+  "type": "file",
+  "name": "MiniMaxH3ReferenceToVideo",
+  "label": "MiniMax H3 参考转视频"
+ },
+ {
+  "type": "file",
+  "name": "MiniMaxMusic3TextEncode",
+  "label": "MiniMax Music3 文本编码"
+ },
+ {
+  "type": "file",
+  "name": "MOSSImageLayoutPrompt",
+  "label": "MOSS 布局提示词"
+ },
+ {
+  "type": "file",
+  "name": "PhotoMakerEncode",
+  "label": "PhotoMaker编码"
+ },
+ {
+  "type": "file",
+  "name": "CLIPTextEncodePixArtAlpha",
+  "label": "CLIP文本编码（PixArtAlpha）"
+ },
+ {
+  "type": "file",
+  "name": "QwenImage21Cache",
+  "label": "QwenImage21Cache"
+ },
+ {
+  "type": "file",
+  "name": "TextEncodeQwenImage21",
+  "label": "TextEncodeQwenImage21"
+ },
+ {
+  "type": "file",
+  "name": "TextEncodeQwenImageEdit",
+  "label": "文本编码（QwenImageEdit）"
+ },
+ {
+  "type": "file",
+  "name": "TextEncodeQwenImageEditPlus",
+  "label": "文本编码（QwenImageEditPlus）"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningStableAudio",
+  "label": "StableAudio条件"
+ },
+ {
+  "type": "file",
+  "name": "StableCascade_StageB_Conditioning",
+  "label": "Stable Cascade_B阶段_条件"
+ },
+ {
+  "type": "file",
+  "name": "CLIPTextEncodeSD3",
+  "label": "CLIP文本编码（SD3）"
+ },
+ {
+  "type": "file",
+  "name": "CLIPTextEncodeSDXL",
+  "label": "CLIP文本编码（SDXL）"
+ },
+ {
+  "type": "file",
+  "name": "CLIPTextEncodeSDXLRefiner",
+  "label": "CLIP文本编码（SDXLRefiner）"
+ },
+ {
+  "type": "file",
+  "name": "SD_4XUpscale_Conditioning",
+  "label": "SD_4X放大条件"
+ },
+ {
+  "type": "file",
+  "name": "SVD_img2vid_Conditioning",
+  "label": "SVD_img2vid条件"
+ },
+ {
+  "type": "file",
+  "name": "SV3D_Conditioning",
+  "label": "SV3D条件"
+ },
+ {
+  "type": "file",
+  "name": "StableZero123_Conditioning",
+  "label": "StableZero123条件"
+ },
+ {
+  "type": "file",
+  "name": "StableZero123_Conditioning_Batched",
+  "label": "StableZero123条件_批处理"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningAverage",
+  "label": "条件平均"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningCombine",
+  "label": "条件合并"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningConcat",
+  "label": "条件连接"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningMultiply",
+  "label": "ConditioningMultiply"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningSetArea",
+  "label": "条件采样区域"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningSetAreaPercentage",
+  "label": "条件采样区域（系数）"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningSetAreaPercentageVideo",
+  "label": "调节设置区域百分比视频"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningSetAreaStrength",
+  "label": "条件采样区域强度"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningSetMask",
+  "label": "条件遮罩"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningSetTimestepRange",
+  "label": "设置条件时间"
+ },
+ {
+  "type": "file",
+  "name": "ConditioningZeroOut",
+  "label": "条件零化"
+ },
+ {
+  "type": "file",
+  "name": "Pixal3DConditioning",
+  "label": "Pixal3DConditioning"
+ },
+ {
+  "type": "file",
+  "name": "Pixal3DMultiViewConditioning",
+  "label": "Pixal3D 多视角条件控制"
+ },
+ {
+  "type": "file",
+  "name": "Trellis2Conditioning",
+  "label": "Trellis2Conditioning"
+ },
+ {
+  "type": "file",
+  "name": "Trellis2ShapeStage",
+  "label": "Trellis2ShapeStage"
+ },
+ {
+  "type": "file",
+  "name": "Trellis2TextureStage",
+  "label": "Trellis2TextureStage"
+ },
+ {
+  "type": "file",
+  "name": "Trellis2UpsampleStage",
+  "label": "Trellis2 上采样阶段"
+ },
+ {
+  "type": "file",
+  "name": "TripoSplatConditioning",
+  "label": "TripoSplat 条件编码"
+ },
+ {
+  "type": "file",
+  "name": "TripoSplatPreprocessImage",
+  "label": "TripoSplat 预处理图像"
+ },
+ {
+  "type": "file",
+  "name": "VOIDInpaintConditioning",
+  "label": "VOIDInpaintConditioning"
+ },
+ {
+  "type": "file",
+  "name": "Wan22ImageToVideoLatent",
+  "label": "Wan22图像转视频潜变量"
+ },
+ {
+  "type": "file",
+  "name": "WanFirstLastFrameToVideo",
+  "label": "Wan首尾帧视频"
+ },
+ {
+  "type": "file",
+  "name": "WanImageToVideo",
+  "label": "图像到视频（Wan）"
+ },
+ {
+  "type": "file",
+  "name": "WanAnimate2Cache",
+  "label": "WanAnimate2Cache"
+ },
+ {
+  "type": "file",
+  "name": "WanAnimate2ToVideo",
+  "label": "WanAnimate2ToVideo"
+ },
+ {
+  "type": "file",
+  "name": "WanAnimateToVideo",
+  "label": "Wan动画转视频"
+ },
+ {
+  "type": "file",
+  "name": "WanCameraEmbedding",
+  "label": "Wan相机嵌入"
+ },
+ {
+  "type": "file",
+  "name": "WanCameraImageToVideo",
+  "label": "万相机图像转视频"
+ },
+ {
+  "type": "file",
+  "name": "WanDancerEncodeAudio",
+  "label": "WanDancerEncodeAudio"
+ },
+ {
+  "type": "file",
+  "name": "WanDancerVideo",
+  "label": "WanDancerVideo"
+ },
+ {
+  "type": "file",
+  "name": "Wan22FunControlToVideo",
+  "label": "Wan22FunControl视频"
+ },
+ {
+  "type": "file",
+  "name": "WanFunControlToVideo",
+  "label": "WanFunControl视频"
+ },
+ {
+  "type": "file",
+  "name": "WanFunInpaintToVideo",
+  "label": "WanFunInpaint视频"
+ },
+ {
+  "type": "file",
+  "name": "WanHuMoImageToVideo",
+  "label": "万虎魔图像转视频"
+ },
+ {
+  "type": "file",
+  "name": "WanInfiniteTalkToVideo",
+  "label": "WanInfiniteTalkToVideo"
+ },
+ {
+  "type": "file",
+  "name": "GenerateTracks",
+  "label": "生成轨道"
+ },
+ {
+  "type": "file",
+  "name": "WanMoveConcatTrack",
+  "label": "WanMove合并轨道"
+ },
+ {
+  "type": "file",
+  "name": "WanMoveTracksFromCoords",
+  "label": "WanMove坐标到轨道"
+ },
+ {
+  "type": "file",
+  "name": "WanMoveTrackToVideo",
+  "label": "WanMove轨道到视频"
+ },
+ {
+  "type": "file",
+  "name": "WanMoveVisualizeTracks",
+  "label": "WanMove预览轨道"
+ },
+ {
+  "type": "file",
+  "name": "WanTrackToVideo",
+  "label": "WanTrack视频"
+ },
+ {
+  "type": "file",
+  "name": "WanPhantomSubjectToVideo",
+  "label": "WanPhantom主体转视频"
+ },
+ {
+  "type": "file",
+  "name": "SCAIL2ColoredMask",
+  "label": "创建 SCAIL-2 彩色掩码"
+ },
+ {
+  "type": "file",
+  "name": "WanSCAILToVideo",
+  "label": "WanSCAILToVideo"
+ },
+ {
+  "type": "file",
+  "name": "WanSoundImageToVideo",
+  "label": "图像到视频（WanSound）"
+ },
+ {
+  "type": "file",
+  "name": "WanSoundImageToVideoExtend",
+  "label": "图像到视频扩展（WanSound）"
+ },
+ {
+  "type": "file",
+  "name": "WanVaceToVideo",
+  "label": "WanVace视频"
+ },
+ {
+  "type": "file",
+  "name": "SheetSage2AudioToABC",
+  "label": "SheetSage2 音频转 ABC"
+ },
+ {
+  "type": "file",
+  "name": "YuE2GenerateABC",
+  "label": "YuE2 生成 ABC"
+ },
+ {
+  "type": "file",
+  "name": "YuE2GenerateMusic",
+  "label": "YuE2 生成音乐"
+ },
+ {
+  "type": "file",
+  "name": "TextEncodeZImageOmni",
+  "label": "TextEncodeZImageOmni"
+ }
+]
